@@ -1,7 +1,7 @@
 import { BrowserRouter,Routes,Route } from 'react-router-dom'
 import './App.css'
 import Home_page from './Pages/Home_page'
-
+import ConceptArt from './Components/ConceptArt';
 
 function App() {
 
@@ -11,6 +11,7 @@ function App() {
     <Routes>
 
             <Route path='/' element={<Home_page/>} />
+            <Route path="/conceptart" element={<ConceptArt />} />
     </Routes> 
     
     
