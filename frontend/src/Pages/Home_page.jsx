@@ -9,7 +9,7 @@ function Home_page() {
     <div>
       <LearnSection />
       <AlumniTestimonials />
-      <ConceptArt />
+      
       <Footer />
     </div>
   );
