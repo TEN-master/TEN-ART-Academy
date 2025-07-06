@@ -4,6 +4,7 @@ from django.db import models
 
 # CourseDetails model for storing course registration details
 class CourseDetails(models.Model):
+    course_name = models.CharField(max_length=200, unique=True, null=True, blank=True)
     registration_period_start = models.DateField()
     registration_period_end = models.DateField()
     course_start = models.DateField()
@@ -18,4 +19,4 @@ class CourseDetails(models.Model):
     materials = models.TextField()
 
     def __str__(self):
-        return f"{self.course_format} - {self.skills_level} ({self.course_start})"
+        return f"{self.course_name} - {self.skills_level} ({self.course_start})"
