@@ -82,6 +82,3 @@ TEN-Art-Academy/
 3. Run tests if available
 4. Submit a pull request
 
-### License
-
-[Add your license here] 
