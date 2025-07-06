@@ -28,6 +28,8 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "corsheaders",
+    "blog_app",
+    "course_app",
 ]
 
 MIDDLEWARE = [
