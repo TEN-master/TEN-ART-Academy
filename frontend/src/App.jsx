@@ -7,15 +7,9 @@ import React from "react";
 //import AlumniTestimonials from "./Components/AlumniTestimonials";
 
 
-
-
-
 function App() {
 
-  
-
   return (
-  
   
     <Routes>
 
