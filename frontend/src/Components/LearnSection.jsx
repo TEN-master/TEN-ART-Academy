@@ -3,7 +3,7 @@ import React from "react";
 function LearnSection() {
   return (
     <section className="container-full bg-white py-16 px-5">
-      <div className="max-w-[1000px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-10">
+      <div className="max-w-[1200px] mx-auto flex flex-col gap-10">
         <div className="max-w-xl">
           <p className="text-gray-500 text-sm font-medium mb-2">
             Start Learning Online
@@ -21,7 +21,7 @@ function LearnSection() {
           </ul>
         </div>
 
-        <div className="rounded-xl overflow-hidden shadow-lg w-full lg:w-[600px] aspect-video">
+        <div className="rounded-xl overflow-hidden shadow-lg  aspect-video">
           <iframe
             className="w-full h-full"
             src="https://www.youtube.com/embed/MrHIGcQ2ciY"
