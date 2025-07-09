@@ -2,23 +2,10 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.utils.text import slugify
 
-class Category(models.Model):
-    name = models.CharField(max_length=100)
-    slug = models.SlugField(unique=True, blank=True)
-
-    def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.name)
-        super().save(*args, **kwargs)
-
-    def __str__(self):
-        return self.name
-
-
 class Post(models.Model):
     POST_TYPES = [
-        ('article', 'Article'),
-        ('photo', 'Photo'),
+        ('article', 'standard'),
+        ('photo', 'photo'),
         ('video', 'Video'),
     ]
 
@@ -29,7 +16,6 @@ class Post(models.Model):
     image = models.ImageField(upload_to='blog_app/images/', blank=True, null=True)
     video_file = models.FileField(upload_to='blog_app/videos/', blank=True, null=True)
     video_url = models.URLField(blank=True, null=True)
-    category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True)
     author = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
     type = models.CharField(max_length=20, choices=POST_TYPES, default='article')
     is_published = models.BooleanField(default=True)

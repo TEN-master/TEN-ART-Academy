@@ -5,7 +5,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('blog_app.urls', namespace='blog')),  # Your blog URLs
+    path('', include('blog_app.urls', namespace='blog')),  
 ]
 
 
