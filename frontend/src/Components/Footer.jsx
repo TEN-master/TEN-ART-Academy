@@ -39,7 +39,7 @@ function Footer() {
               <ul className="space-y-1">
                 <li>
                   <Link
-                    to="/concept-art"
+                    to="/conceptart"
                     className="text-[12px] hover:text-white"
                   >
                     Concept Art

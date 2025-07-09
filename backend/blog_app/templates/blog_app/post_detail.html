@@ -7,18 +7,25 @@
 <p><strong>Published:</strong> {{ post.created_at|date:"F j, Y" }}</p>
 
 {% if post.image %}
-  <img src="{{ post.image.url }}" alt="{{ post.title }}" width="600">
+<img src="{{ post.image.url }}" alt="{{ post.title }}" width="600">
 {% endif %}
+
 
 {% if post.video_file %}
   <video width="600" controls>
-    <source src="{{ post.video_file.url }}">
+    <source src="{{ post.video_file.url }}" type="video/mp4">
     Your browser does not support the video tag.
   </video>
 {% elif post.video_url %}
-  <iframe width="600" height="340" src="{{ post.video_url }}" frameborder="0" allowfullscreen></iframe>
+  <iframe width="600" height="340"
+          src="{{ post.embed_video_url }}"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+  </iframe>
 {% endif %}
 
 <p>{{ post.content|linebreaks }}</p>
+
 
 {% endblock %}

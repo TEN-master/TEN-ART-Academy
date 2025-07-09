@@ -3,6 +3,9 @@ from django.urls import reverse_lazy
 from .models import Post
 # from .forms import PostForm
 
+
+
+
 class PostListView(ListView):
     model = Post
     template_name = "blog_app/post_list.html"

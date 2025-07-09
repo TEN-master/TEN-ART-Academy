@@ -27,6 +27,25 @@ class Post(models.Model):
             self.slug = slugify(self.title)
         super().save(*args, **kwargs)
 
+    def embed_video_url(self):
+        if not self.video_url:
+            return ""
+
+        url = self.video_url.strip()
+
+        if "watch?v=" in url:
+            video_id = url.split("watch?v=")[-1].split("&")[0]
+            return f"https://www.youtube.com/embed/{video_id}"
+        elif "youtu.be/" in url:
+            video_id = url.split("youtu.be/")[-1].split("?")[0]
+            return f"https://www.youtube.com/embed/{video_id}"
+        elif "youtube.com/embed/" in url:
+            return url  
+        else:
+            return url  
+
+
+
     def __str__(self):
         return self.title
 
