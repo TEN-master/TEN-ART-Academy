@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 
 const blogPosts = {
   "spiderman-2-gameplay": {
-    title: "All Eyes on Marvel’s Spider-Man 2 Gameplay",
+    title: "All Eyes on Marvel’s SpiderMan 2 Gameplay ",
     content:
       "Marvel Entertainment has delighted fans with the highly anticipated gameplay of Spider-Man 2. The graphics, storytelling, and action sequences have taken the excitement to new heights.",
     image: "/images/spd2.jpg",
