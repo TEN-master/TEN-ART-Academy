@@ -20,36 +20,3 @@ urlpatterns = [
 
 
          
-# 1. List All Posts
-# Method: GET
-
-# fetch by slug 
-# URL: http://127.0.0.1:8000/api/posts/
-
-
-# 2. Get Post Detail by Slug
-# Method: GET
-
-# URL: http://127.0.0.1:8000/api/posts/<slug>/
-
-# fetch by id 
-# GET http://127.0.0.1:8000/api/posts/id/1/
-
-
-
-
-# 3. Create a Comment
-# Method: POST
-
-# URL: http://127.0.0.1:8000/api/comments/
-
-
-# Content-Type: application/json
-
-# Body (raw JSON):
-# {
-#   "post": 1,
-#   "name": "Jane Doe",
-#   "email": "jane@example.com",
-#   "body": "This is a test comment."
-# }
