@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "blog_app",
+    "course_app",
 ]
 
 MIDDLEWARE = [
