@@ -18,5 +18,3 @@ urlpatterns = [
     path('api/comments/', CommentCreateAPI.as_view(), name='comment-create-api'),
 ]
 
-
-         
