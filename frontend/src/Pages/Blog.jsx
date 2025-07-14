@@ -1,6 +1,5 @@
 import React, { useRef } from "react";
 import BlogCard from "../Components/BlogCard";
-import Footer from "../Components/Footer";
 
 const blogPosts = [
   {
@@ -78,7 +77,7 @@ function BlogPage() {
           </div>
         </div>
       </section>
-      <Footer />
+ 
     </>
   );
 }
