@@ -1,31 +1,39 @@
 {% extends "blog_app/base.html" %}
+
 {% block title %}{{ post.title }}{% endblock %}
+
 {% block content %}
+  <article>
+    <h2>{{ post.title }}</h2>
+    <p><strong>Published:</strong> {{ post.created_at|date:"F j, Y" }}</p>
 
-<h2>{{ post.title }}</h2>
+    {% if post.image %}
+      <div>
+        <img src="{{ post.image.url }}" alt="Image for {{ post.title }}" width="600">
+      </div>
+    {% endif %}
 
-<p><strong>Published:</strong> {{ post.created_at|date:"F j, Y" }}</p>
+    {% if post.video_file %}
+      <div>
+        <video width="600" controls>
+          <source src="{{ post.video_file.url }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    {% elif post.video_url %}
+      <div>
+        <iframe width="600" height="340"
+                src="{{ post.embed_video_url }}"
+                title="Video for {{ post.title }}"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+        </iframe>
+      </div>
+    {% endif %}
 
-{% if post.image %}
-<img src="{{ post.image.url }}" alt="{{ post.title }}" width="600">
-{% endif %}
-
-
-{% if post.video_file %}
-  <video width="600" controls>
-    <source src="{{ post.video_file.url }}" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-{% elif post.video_url %}
-  <iframe width="600" height="340"
-          src="{{ post.embed_video_url }}"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-  </iframe>
-{% endif %}
-
-<p>{{ post.content|linebreaks }}</p>
-
-
+    <div>
+      <p>{{ post.content|linebreaks }}</p>
+    </div>
+  </article>
 {% endblock %}

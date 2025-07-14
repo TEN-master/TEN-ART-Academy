@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Terms</title>
+    <style>
+        .term {
+            border: 1px solid #ccc;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            max-width: 600px;
+        }
+        .banner {
+            max-width: 100%;
+            height: auto;
+        }
+        .status {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upcoming Terms</h1>
+
+    {% for term in terms %}
+        <div class="term">
+            <h2>{{ term.season }}</h2>
+            <img src="{{ term.banner_image.url }}" class="banner" alt="{{ term.season }} Banner">
+            <p><strong>Starts:</strong> {{ term.start_period }}</p>
+            <p><strong>Ends:</strong> {{ term.end_period }}</p>
+            <p><strong>Registration:</strong> {{ term.registration_start|date:"M d, Y" }} - {{ term.registration_end|date:"M d, Y" }}</p>
+            <p class="status">{{ term.registration_status }}</p>
+        </div>
+    {% endfor %}
+</body>
+</html>

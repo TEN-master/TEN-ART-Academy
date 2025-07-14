@@ -4,11 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}TEN Art Blog{% endblock %}</title>
+    {% load static %}
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 
-    <!-- Navbar -->
+    
     <div class="navbar">
         <div class="logo"> TEN Art Blog</div>
         <nav>
@@ -20,13 +22,13 @@
         </nav>
     </div>
 
-    <!-- Sub Navigation -->
+    
     <div class="subnav">
-        <a href="{% url 'blog:post_list' %}">All</a>
-        <a href="#">Concept Art</a>
-        <a href="#">Game Art</a>
-        <a href="#">VFX</a>
-    </div>
+    <a href="{% url 'blog:post_list' %}">All</a>
+    <a href="?category=concept">Concept Art</a>
+    <a href="?category=game">Game Art</a>
+    <a href="?category=vfx">VFX</a>
+</div>
 
     <div class="container">
         {% block content %}{% endblock %}

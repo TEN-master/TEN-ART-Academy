@@ -26,7 +26,6 @@ class CommentSerializer(serializers.ModelSerializer):
         fields = ['id', 'post', 'name', 'email', 'body', 'created_at', 'approved']
 
 
-
 class PostSerializer(serializers.ModelSerializer):
     author = AuthorSerializer()
     sections = PostSectionSerializer(many=True, read_only=True)
@@ -37,9 +36,9 @@ class PostSerializer(serializers.ModelSerializer):
     class Meta:
         model = Post
         fields = [
-            'id', 'title', 'slug', 'description', 'image',
+            'id', 'title', 'slug', 'description', 'image', 
             'video_file', 'video_url', 'embed_video_url',
-            'author', 'type', 'is_published',
+            'author', 'category', 'type', 'is_published',
             'created_at', 'updated_at',
             'sections', 'comments'
         ]
