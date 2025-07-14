@@ -16,42 +16,42 @@ import {
 function Footer() {
   return (
     <footer className="bg-black text-gray-400 py-1.5 px-2 text-xs">
-      <div className="mx-auto max-w-[1000px]">
+      <div className="mx-auto max-w-[1200px]">
         <div className="max-w-7xl justify-between flex">
           <div>
-            <h2 className="text-[20px] font-bold text-white mb-2">
+            <h2 className="text-[22px] font-bold text-white mb-2">
               TEN ART ACADEMY
             </h2>
-            <p className="mb-1 text-[13px] text-white">0-0000-000-00</p>
+            <p className="mb-1 text-[15px] text-white">0-0000-000-00</p>
             <Link
               to="/appointment"
-              className="underline text-[13px] hover:text-white"
+              className="underline text-[15px] hover:text-white"
             >
               Request Appointment
             </Link>
           </div>
 
-          <div className="flex gap-20">
-            <div>
-              <h3 className="text-[13px] font-semibold text-white mb-1">
+          <div className="flex text-[16px] gap-17 ">
+            <div >
+              <h3 className="text-[18px] font-semibold text-white mb-1">
                 ACADEMIES
               </h3>
               <ul className="space-y-1">
                 <li>
                   <Link
                     to="/conceptart"
-                    className="text-[12px] hover:text-white"
+                    className=" hover:text-white"
                   >
                     Concept Art
                   </Link>
                 </li>
                 <li>
-                  <Link to="/game-art" className="text-[12px] hover:text-white">
+                  <Link to="/game-art" className=" hover:text-white">
                     Game Art
                   </Link>
                 </li>
                 <li>
-                  <Link to="/vfx" className="text-[12px] hover:text-white">
+                  <Link to="/vfx" className=" hover:text-white">
                     VFX
                   </Link>
                 </li>
@@ -59,38 +59,38 @@ function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[13px] font-semibold text-white mb-1">
+              <h3 className="text-[18px] font-semibold text-white mb-1">
                 CAMPUS
               </h3>
               <ul className="space-y-1">
                 <li>
                   <Link
                     to="/academic-calendar"
-                    className="text-[12px] hover:text-white"
+                    className=" hover:text-white"
                   >
                     Academic Calendar
                   </Link>
                 </li>
                 <li>
-                  <Link to="/tracks" className="text-[12px] hover:text-white">
+                  <Link to="/tracks" className=" hover:text-white">
                     Tracks
                   </Link>
                 </li>
                 <li>
-                  <Link to="/courses" className="text-[12px] hover:text-white">
+                  <Link to="/courses" className=" hover:text-white">
                     Courses
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/instructors"
-                    className="text-[12px] hover:text-white"
+                    className=" hover:text-white"
                   >
                     Instructors
                   </Link>
                 </li>
                 <li>
-                  <Link to="/gifts" className="text-[12px] hover:text-white">
+                  <Link to="/gifts" className=" hover:text-white">
                     Gift certificates
                   </Link>
                 </li>
@@ -98,32 +98,32 @@ function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[13px] font-semibold text-white mb-1">
+              <h3 className="text-[18px] font-semibold text-white mb-1">
                 ABOUT
               </h3>
               <ul className="space-y-1">
                 <li>
-                  <Link to="/ten" className="text-[12px] hover:text-white">
+                  <Link to="/ten" className=" hover:text-white">
                     TEN
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/how-it-works"
-                    className="text-[12px] hover:text-white"
+                    className=" hover:text-white"
                   >
                     How It Works
                   </Link>
                 </li>
                 <li>
-                  <Link to="/alumni" className="text-[12px] hover:text-white">
+                  <Link to="/alumni" className=" hover:text-white">
                     Alumni
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/contact-us"
-                    className="text-[12px] hover:text-white"
+                    className=" hover:text-white"
                   >
                     Contact Us
                   </Link>
@@ -132,14 +132,14 @@ function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[13px] font-semibold text-white mb-1">
+              <h3 className="text-[18px] font-semibold text-white mb-1">
                 RESOURCES
               </h3>
               <ul className="space-y-1">
                 <li>
                   <Link
                     to="/course-guide"
-                    className="text-[12px] hover:text-white"
+                    className=" hover:text-white"
                   >
                     Course Guide
                   </Link>
@@ -147,7 +147,7 @@ function Footer() {
                 <li>
                   <Link
                     to="/portfolio-review"
-                    className="text-[12px] hover:text-white"
+                    className=" hover:text-white"
                   >
                     Portfolio Review
                   </Link>
@@ -155,23 +155,23 @@ function Footer() {
                 <li>
                   <Link
                     to="/tuition-aid"
-                    className="text-[12px] hover:text-white"
+                    className=" hover:text-white"
                   >
                     Tuition Aid
                   </Link>
                 </li>
                 <li>
-                  <Link to="/faq" className="text-[12px] hover:text-white">
+                  <Link to="/faq" className=" hover:text-white">
                     FAQ
                   </Link>
                 </li>
                 <li>
-                  <Link to="/refund" className="text-[12px] hover:text-white">
+                  <Link to="/refund" className=" hover:text-white">
                     Refund
                   </Link>
                 </li>
                 <li>
-                  <Link to="/blog" className="text-[12px] hover:text-white">
+                  <Link to="/blog" className=" hover:text-white">
                     Blog
                   </Link>
                 </li>
@@ -202,11 +202,12 @@ function Footer() {
             </form>
           </div>
 
-          <div className="flex items-end space-x-3 mt-4 text-[14px]">
+          <div className="flex items-end space-x-3 mt-4 text-[20px] ">
             <a
               href="https://x.com/we_are_ten"
               target="_blank"
               rel="noopener noreferrer"
+              className="hover:text-white text-[22px] transition-all duration-300"
             >
               <FaTwitter />
             </a>
@@ -214,6 +215,7 @@ function Footer() {
               href="https://www.facebook.com/p/The-Entrepreneurship-Network-100063983912464/"
               target="_blank"
               rel="noopener noreferrer"
+              className="hover:text-white text-[22px] transition-all duration-300"
             >
               <FaFacebook />
             </a>
@@ -221,6 +223,7 @@ function Footer() {
               href="https://www.instagram.com/theentrepreneurshipnetwork/?hl=en"
               target="_blank"
               rel="noopener noreferrer"
+              className="hover:text-white text-[22px] transition-all duration-300"
             >
               <FaInstagram />
             </a>
@@ -228,6 +231,7 @@ function Footer() {
               href="https://www.youtube.com/@theentrepreneurshipnetwork3348"
               target="_blank"
               rel="noopener noreferrer"
+              className="hover:text-white text-[22px] transition-all duration-300"
             >
               <FaYoutube />
             </a>
@@ -235,6 +239,7 @@ function Footer() {
               href="https://in.linkedin.com/company/the-entrepreneurship-network"
               target="_blank"
               rel="noopener noreferrer"
+              className="hover:text-white text-[22px] transition-all duration-300"
             >
               <FaLinkedin />
             </a>
@@ -242,6 +247,7 @@ function Footer() {
               href="https://in.pinterest.com/The_Entrepreneurship_Network/"
               target="_blank"
               rel="noopener noreferrer"
+              className="hover:text-white text-[22px] transition-all duration-300"
             >
               <FaPinterest />
             </a>

@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "blog_app",
     'calendar_app',
+    "course_app",
 
 ]
 

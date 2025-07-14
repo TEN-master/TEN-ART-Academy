@@ -1,20 +1,22 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
-import Home_page from "./Pages/Home_page";
+import Home from "./Pages/Home";
 import ConceptArt from "./Components/ConceptArt";
-import BlogPage from "./Pages/BlogPage";
+import Blog from "./Pages/Blog";
 import BlogDetails from "./Pages/BlogDetails";
+import Layout from "./Components/Layout";
 
-import React from "react";
-//import AlumniTestimonials from "./Components/AlumniTestimonials";
+
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home_page />} />
-      <Route path="/conceptart" element={<ConceptArt />} />
-      <Route path="/blog" element={<BlogPage />} />
-      <Route path="/blog/:slug" element={<BlogDetails />} />
+      <Route path='/' element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="/conceptart" element={<ConceptArt />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogDetails />} />
+      </Route>
     </Routes>
   );
 }

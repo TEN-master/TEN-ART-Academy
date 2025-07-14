@@ -42,6 +42,24 @@ class Post(models.Model):
     image = models.ImageField(upload_to='blog_app/images/', blank=True, null=True)
     video_file = models.FileField(upload_to='blog_app/videos/', blank=True, null=True)
     video_url = models.URLField(blank=True, null=True)
+    author = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+    type = models.CharField(max_length=20, choices=POST_TYPES, default='article')
+    is_published = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base_slug = slugify(self.title)
+            slug = base_slug
+            counter = 1
+            while Post.objects.filter(slug=slug).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+            self.slug = slug
+        super().save(*args, **kwargs)
+
     def embed_video_url(self):
         if not self.video_url:
             return ""
