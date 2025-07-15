@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import BlogCard from "../Components/BlogCard";
+import Post from './Post'
 
 const blogPosts = [
   {
@@ -76,6 +77,9 @@ function BlogPage() {
             </button>
           </div>
         </div>
+      </section>
+      <section>
+        <Post />
       </section>
  
     </>
