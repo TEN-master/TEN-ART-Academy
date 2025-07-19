@@ -5,6 +5,7 @@ import ConceptArt from "./Components/ConceptArt";
 import Blog from "./Pages/Blog";
 import BlogDetails from "./Pages/BlogDetails";
 import Layout from "./Components/Layout";
+import ContactUs from "./Pages/ContactUs";
 
 
 
@@ -16,6 +17,7 @@ function App() {
         <Route path="/conceptart" element={<ConceptArt />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogDetails />} />
+         <Route path="/contact-us" element={<ContactUs />} />
       </Route>
     </Routes>
   );

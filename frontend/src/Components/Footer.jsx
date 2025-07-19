@@ -120,14 +120,13 @@ function Footer() {
                     Alumni
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    to="/contact-us"
-                    className=" hover:text-white"
-                  >
-                    Contact Us
-                  </Link>
-                </li>
+               <li>
+  <Link to="/contact-us" className="hover:text-white">
+    Contact Us
+  </Link>
+</li>
+
+
               </ul>
             </div>
 
