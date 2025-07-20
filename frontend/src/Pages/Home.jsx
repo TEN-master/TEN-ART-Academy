@@ -10,8 +10,6 @@ function Home_page() {
       <LearnSection />
       <FindYourPath />
       <AlumniTestimonials />
-
-
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import React, { useRef } from "react";
 import BlogCard from "../Components/BlogCard";
-import Post from './Post'
 
 const blogPosts = [
   {
@@ -42,7 +41,7 @@ function BlogPage() {
 
   return (
     <>
-      <section className="bg-gray-100 min-h-screen  py-10 px-5">
+      <section className="bg-gray-100 max-h-screen  py-10 px-5">
         <div className="max-w-[1200px] mx-auto">
           <h1 className="text-3xl font-bold mb-6">Blog</h1>
           <div className="relative">
@@ -70,7 +69,7 @@ function BlogPage() {
             {/* Right Button */}
             <button
               onClick={() => scroll("right")}
-              className="absolute top-1/2 right-0 -translate-y-1/2 bg-gray-700 bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-80"
+              className="absolute top-1/2 right-0 -translate-y-1/2  bg-gray-700 bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-80"
               aria-label="Scroll Right"
             >
               &#8594;
@@ -78,9 +77,7 @@ function BlogPage() {
           </div>
         </div>
       </section>
-      <section>
-        <Post />
-      </section>
+
  
     </>
   );

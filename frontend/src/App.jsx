@@ -17,7 +17,7 @@ function App() {
         <Route path="/conceptart" element={<ConceptArt />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogDetails />} />
-         <Route path="/contact-us" element={<ContactUs />} />
+        <Route path="/contact-us" element={<ContactUs />} />
       </Route>
     </Routes>
   );
