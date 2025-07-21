@@ -6,15 +6,16 @@ import Blog from "./Pages/Blog";
 import BlogDetails from "./Pages/BlogDetails";
 import Layout from "./Components/Layout";
 import ContactUs from "./Pages/ContactUs";
-
-
+import AcademicCalendar from "./Pages/AcademicCalendar";
 
 function App() {
   return (
     <Routes>
-      <Route path='/' element={<Layout />}>
+      <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="/conceptart" element={<ConceptArt />} />
+        <Route path="/academic-calendar" element={<AcademicCalendar />} />
+
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogDetails />} />
         <Route path="/contact-us" element={<ContactUs />} />
