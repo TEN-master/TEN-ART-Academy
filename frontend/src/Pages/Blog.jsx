@@ -42,7 +42,7 @@ function BlogPage() {
   return (
     <>
       <section className="bg-gray-100 max-h-screen  py-10 px-5">
-        <div className="max-w-[1200px] mx-auto">
+        <div className="max-w-[screen] mx-auto">
           <h1 className="text-3xl font-bold mb-6">Blog</h1>
           <div className="relative">
             {/* Scrollable container */}
