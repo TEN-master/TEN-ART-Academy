@@ -1,45 +1,165 @@
 from django.db import models
 from django.contrib.auth.models import User
+from django.utils.text import slugify
+import re
 
-# Category model 
-class Category(models.Model):
-    name = models.CharField(max_length=100, unique=True)
 
-    def __str__(self):
-        return self.name
 
-# Tag model 
-class Tag(models.Model):
-    name = models.CharField(max_length=50, unique=True)
-
-    def __str__(self):
-        return self.name
-
-# Main Post model
 class Post(models.Model):
+    POST_TYPES = [
+        ('article', 'standard'),
+        ('photo', 'photo'),
+        ('video', 'Video'),
+    ]
+
+    CATEGORY_CHOICES = [
+        ('vfx', 'VFX'),
+        ('game', 'Game Art'),
+        ('concept', 'Concept Art'),
+    ]
+
+
     title = models.CharField(max_length=200)
-    slug = models.SlugField(unique=True)
-    author = models.ForeignKey(User, on_delete=models.CASCADE)
-    excerpt = models.TextField(null=True, blank=True)
-    content = models.TextField()
-    image = models.ImageField(upload_to='blog_images/')
+    
+    slug = models.SlugField(unique=True, blank=True, max_length=50)
+    
+    
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base_slug = slugify(self.title)[:45] 
+            slug = base_slug
+            counter = 1
+            while Post.objects.filter(slug=slug).exists():
+                slug = f"{base_slug[:45 - len(str(counter)) - 1]}-{counter}"
+                counter += 1
+            self.slug = slug
+        super().save(*args, **kwargs)
+
+
+
+    description = models.TextField(blank=True)
+    content = models.TextField(blank=True)
+    image = models.ImageField(upload_to='blog_app/images/', blank=True, null=True)
+    video_file = models.FileField(upload_to='blog_app/videos/', blank=True, null=True)
+    video_url = models.URLField(blank=True, null=True)
+    author = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+    type = models.CharField(max_length=20, choices=POST_TYPES, default='article')
+    is_published = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    published = models.BooleanField(default=False)
-    tags = models.ManyToManyField(Tag, related_name='posts', blank=True)
-    categories = models.ManyToManyField(Category, related_name='posts', blank=True)
+
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base_slug = slugify(self.title)
+            slug = base_slug
+            counter = 1
+            while Post.objects.filter(slug=slug).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+            self.slug = slug
+        super().save(*args, **kwargs)
+
+    def embed_video_url(self):
+        if not self.video_url:
+            return ""
+
+        url = self.video_url.strip()
+
+        if "watch?v=" in url:
+            video_id = url.split("watch?v=")[-1].split("&")[0]
+            return f"https://www.youtube.com/embed/{video_id}"
+        elif "youtu.be/" in url:
+            video_id = url.split("youtu.be/")[-1].split("?")[0]
+            return f"https://www.youtube.com/embed/{video_id}"
+        elif "youtube.com/embed/" in url:
+            return url  
+        else:
+            return url  
+
+# thumbnail part for youtube video 
+  
+    @property
+    def youtube_thumbnail_url(self):
+        if not self.video_url:
+            return None
+        url = self.video_url.strip()
+
+        # Extract YouTube video ID
+        patterns = [
+            r'youtube\.com/watch\?v=([^&]+)',
+            r'youtu\.be/([^?&]+)',
+            r'youtube\.com/embed/([^?&]+)',
+        ]
+
+        for pattern in patterns:
+            match = re.search(pattern, url)
+            if match:
+                video_id = match.group(1)
+                # Return the YouTube thumbnail URL
+                return f"https://img.youtube.com/vi/{video_id}/hqdefault.jpg"
+        
+        return None
+
+
+
+
+    author = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+    category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default='concept') 
+    type = models.CharField(max_length=20, choices=POST_TYPES, default='article')
+    is_published = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
 
     def __str__(self):
         return self.title
 
-# Comment model
+
 class Comment(models.Model):
     post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name='comments')
-    name = models.CharField(max_length=80)
+    name = models.CharField(max_length=100)
     email = models.EmailField()
     body = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
-    active = models.BooleanField(default=True)
+    approved = models.BooleanField(default=True)
 
     def __str__(self):
-        return f'Comment by {self.name} on {self.post}'
+        return f"{self.name} on {self.post.title}"
+
+
+
+
+class PostSection(models.Model):
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name='sections')
+    title = models.CharField(max_length=200, blank=True)
+    content = models.TextField(blank=True)
+    image = models.ImageField(upload_to='blog_app/section_images/', blank=True, null=True)
+    embed_url = models.URLField(blank=True, null=True, help_text="Optional video embed URL")
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order']
+
+    def embed_video(self):
+        if not self.embed_url:
+            return ""
+
+        url = self.embed_url.strip()
+
+        if "watch?v=" in url:
+            video_id = url.split("watch?v=")[-1].split("&")[0]
+            return f"https://www.youtube.com/embed/{video_id}"
+        elif "youtu.be/" in url:
+            video_id = url.split("youtu.be/")[-1].split("?")[0]
+            return f"https://www.youtube.com/embed/{video_id}"
+        elif "youtube.com/embed/" in url:
+            return url
+        elif "vimeo.com/" in url:
+            video_id = url.split("/")[-1]
+            return f"https://player.vimeo.com/video/{video_id}"
+        return url
+
+    def __str__(self):
+        return f"{self.post.title} - {self.title or 'Untitled Section'}"

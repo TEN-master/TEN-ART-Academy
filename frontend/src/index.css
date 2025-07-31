@@ -1,18 +1,9 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-::-webkit-scrollbar {
-    height: 8px;
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
 }
 
-::-webkit-scrollbar-thumb {
-    background: #d1d5db;
-    border-radius: 8px; 
-    border: 2cap solid transparent;
-    background-clip: content-box;
-   
-    
-}
-
-
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    /* IE 10+ */
+    scrollbar-width: none;
+    /* Firefox */ }
