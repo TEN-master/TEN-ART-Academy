@@ -9,7 +9,7 @@ urlpatterns = [
     path("course/", include("course_app.urls")),
     path('blog/api/', include(('blog_app.urls', 'blog'), namespace='blog')),
     path('calendar/api/', include('calendar_app.urls')),
-    path('auth/', include('auth_app.urls')),
+    path('auth/api/', include('auth_app.urls')),
 ]
 
 if settings.DEBUG:
