@@ -48,11 +48,16 @@ const IndustryNews = () => {
             alt="Featured"
             className="w-full h-full object-cover rounded-xl shadow group-hover:opacity-90 transition aspect-square"
           />
-          <h3 className="absolute bottom-4 left-4 text-white text-xl font-semibold  bg-opacity-60 p-2 rounded-md max-w-md">
+
+          {/* Black gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent rounded-xl"></div>
+
+          <h3 className="absolute bottom-4 left-4 text-white text-xl font-semibold bg-opacity-60 p-2 rounded-md max-w-md z-10">
             {featuredNews.title}
           </h3>
         </Link>
       </div>
+
 
       {/* Right side cards */}
       <div className="flex flex-col gap-4">
