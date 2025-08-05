@@ -1,32 +1,29 @@
-import React, { useRef } from "react";
+import React, { useRef, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import axios from "axios";
 import BlogCard from "../Components/BlogCard";
 
-const blogPosts = [
-  {
-    title: "All Eyes on Marvel’s Spider-Man 2 Gameplay",
-    slug: "spiderman-2-gameplay",
-    description:
-      "Marvel Entertainment has delighted fans with the much-anticipated release of Spider-Man 2 gameplay.",
-    image: "spd2.jpg",
-  },
-  {
-    title: "Alone in the Dark: The long-awaited reboot",
-    slug: "alone-in-the-dark",
-    description:
-      "Exciting news for fans! Alone in the Dark reboot launches soon.",
-    image: "aid.jpg",
-  },
-  {
-    title: "Marvel Unleashes a New Ultimate Universe of Comics!",
-    slug: "ultimate-universe-comics",
-    description:
-      "Marvel’s new comic universe has arrived with powerful heroes and stories.",
-    image: "mrv.jpg",
-  },
-];
+
 
 function BlogPage() {
+  const [blogPosts, SetBlogPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   const scrollRef = useRef(null);
+
+  useEffect(()=>{
+    axios
+    .get("http://localhost:8000/blog/api/posts/")
+    .then((response)=>{
+      SetBlogPosts(response.data)
+      setLoading(false)
+    })
+    .catch((error) => {
+        console.error("Error fetching news:", error);
+        setLoading(false);
+      })
+
+  }, [])
 
   const scroll = (direction) => {
     if (scrollRef.current) {
@@ -51,7 +48,7 @@ function BlogPage() {
               className="flex gap-6 overflow-x-auto scrollbar-hide scroll-smooth"
             >
               {blogPosts.map((post) => (
-                <div key={post.slug} className="min-w-[300px] flex-shrink-0">
+                <div key={post.id} className="min-w-[300px] flex-shrink-0">
                   <BlogCard post={post} />
                 </div>
               ))}
