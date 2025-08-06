@@ -32,16 +32,13 @@ function Footer() {
           </div>
 
           <div className="flex text-[16px] gap-17 ">
-            <div >
+            <div>
               <h3 className="text-[18px] font-semibold text-white mb-1">
                 ACADEMIES
               </h3>
               <ul className="space-y-1">
                 <li>
-                  <Link
-                    to="/conceptart"
-                    className=" hover:text-white"
-                  >
+                  <Link to="/conceptart" className=" hover:text-white">
                     Concept Art
                   </Link>
                 </li>
@@ -64,15 +61,12 @@ function Footer() {
               </h3>
               <ul className="space-y-1">
                 <li>
-                  <Link
-                    to="/academic-calendar"
-                    className=" hover:text-white"
-                  >
+                  <Link to="/academic-calendar" className=" hover:text-white">
                     Academic Calendar
                   </Link>
                 </li>
                 <li>
-                  <Link to="/tracks" className=" hover:text-white">
+                  <Link to="/programtracks" className=" hover:text-white">
                     Tracks
                   </Link>
                 </li>
@@ -82,10 +76,7 @@ function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    to="/instructors"
-                    className=" hover:text-white"
-                  >
+                  <Link to="/instructors" className=" hover:text-white">
                     Instructors
                   </Link>
                 </li>
@@ -108,10 +99,7 @@ function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    to="/how-it-works"
-                    className=" hover:text-white"
-                  >
+                  <Link to="/how-it-works" className=" hover:text-white">
                     How It Works
                   </Link>
                 </li>
@@ -120,13 +108,11 @@ function Footer() {
                     Alumni
                   </Link>
                 </li>
-               <li>
-  <Link to="/contact-us" className="hover:text-white">
-    Contact Us
-  </Link>
-</li>
-
-
+                <li>
+                  <Link to="/contact-us" className="hover:text-white">
+                    Contact Us
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -136,26 +122,17 @@ function Footer() {
               </h3>
               <ul className="space-y-1">
                 <li>
-                  <Link
-                    to="/course-guide"
-                    className=" hover:text-white"
-                  >
+                  <Link to="/course-guide" className=" hover:text-white">
                     Course Guide
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    to="/portfolio-review"
-                    className=" hover:text-white"
-                  >
+                  <Link to="/portfolio-review" className=" hover:text-white">
                     Portfolio Review
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    to="/tuition-aid"
-                    className=" hover:text-white"
-                  >
+                  <Link to="/tuition-aid" className=" hover:text-white">
                     Tuition Aid
                   </Link>
                 </li>
