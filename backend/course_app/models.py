@@ -1,10 +1,9 @@
 from django.db import models
-from auth_app.models import Register
 from django.utils.text import slugify
+from auth_app.models import Register
+from django.db.models.signals import pre_save
+from django.dispatch import receiver
 
-# Create your models here.
-
-# CourseDetails model for storing course registration details
 class CourseDetails(models.Model):
     user = models.ForeignKey(Register, default='', on_delete=models.CASCADE, related_name="courses")
 
@@ -32,10 +31,26 @@ class CourseDetails(models.Model):
     prerequisites = models.TextField()
     materials = models.TextField()
 
-    def save(self, *args, **kwargs):
-        if not self.slug and self.course_name:
-            self.slug = slugify(self.course_name)
-        super().save(*args, **kwargs)
+    def __str__(self):
+        return f"{self.course_name} ({self.user.username})"
+
+
+def generate_unique_slug(instance, new_slug=None):
+    slug = new_slug or slugify(instance.course_name)
+    Klass = instance.__class__
+    num = 1
+    while Klass.objects.filter(slug=slug).exclude(pk=instance.pk).exists():
+        slug = f"{slugify(instance.course_name)}-{num}"
+        num += 1
+    return slug
+
+
+@receiver(pre_save, sender=CourseDetails)
+def update_slug_on_name_change(sender, instance, **kwargs):
+    if instance.course_name:
+        new_slug = slugify(instance.course_name)
+        if instance.slug != new_slug:
+            instance.slug = generate_unique_slug(instance, new_slug)
 
 
     def __str__(self):

@@ -14,7 +14,6 @@ urlpatterns = [
 
     
     path('<str:username>/', UserCourseListCreateView.as_view(), name='user-course-list-create'),
-    # /<username>/<slug>/ → Update, view, delete
     path('<str:username>/<slug:slug>/', UserCourseDetailView.as_view(), name='user-course-detail'),
 
 
