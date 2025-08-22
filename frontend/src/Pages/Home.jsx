@@ -11,9 +11,9 @@ function Home_page() {
     <div>
       <LearnSection />
       <FindYourPath />
+      <CuratedTracks /> 
       <IndustryNews/>
       <AlumniTestimonials />
-      <CuratedTracks /> 
     </div>
   );
 }
