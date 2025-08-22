@@ -1,15 +1,49 @@
 from django.db import models
-from django.utils.text import slugify
 from auth_app.models import Register
-from django.db.models.signals import pre_save
-from django.dispatch import receiver
 
 class CourseDetails(models.Model):
-    user = models.ForeignKey(Register, default='', on_delete=models.CASCADE, related_name="courses")
+    # Category choices
+    CONCEPT_ART = 'Concept Art'
+    GAME_ART = 'Game Art'
+    VFX = 'VFX'
 
-    course_name = models.CharField(max_length=500, unique=True, null=True, blank=True, default="No Title")
+    CATEGORY_CHOICES = (
+        (CONCEPT_ART, 'Concept Art'),
+        (GAME_ART, 'Game Art'),
+        (VFX, 'VFX'),
+    )
+
+    # Type of category choices
+    TYPE_OF_CATEGORY_CHOICES = {
+        CONCEPT_ART: [
+            ('Character Design', 'Character Design'),
+            ('Drawing Foundation', 'Drawing Foundation'),
+            ('Electives', 'Electives'),
+            ('Environment Design', 'Environment Design'),
+            ('Mentorship Courses', 'Mentorship Courses'),
+            ('Storytelling', 'Storytelling'),
+        ],
+        GAME_ART: [
+            ('Animation', 'Animation'),
+            ('Character Arts', 'Character Arts'),
+            ('Electives games', 'Electives games'),
+            ('Environment Arts', 'Environment Arts'),
+            ('Game Development', 'Game Development'),
+        ],
+        VFX: [
+            ('Animation', 'Animation'),
+            ('Compositing/Lighting', 'Compositing/Lighting'),
+            ('Electives vfx', 'Electives vfx'),
+            ('Houdini/FX', 'Houdini/FX'),
+            ('Matte Painting', 'Matte Painting'),
+            ('Rigging', 'Rigging'),
+        ],
+    }
+
+    user = models.ForeignKey(Register, on_delete=models.CASCADE, related_name="courses")
+
+    course_name = models.CharField(max_length=500, null=True, blank=True, default="No Title")
     course_description = models.TextField(default='NO Descriptions')
-    slug = models.SlugField(unique=True, blank=True)
 
     overview_title = models.CharField(max_length=500, null=True, blank=True, default='No Overview Title')
     overview_description = models.TextField(default='No Overview Descriptions')
@@ -31,27 +65,21 @@ class CourseDetails(models.Model):
     prerequisites = models.TextField()
     materials = models.TextField()
 
-    def __str__(self):
-        return f"{self.course_name} ({self.user.username})"
-
-
-def generate_unique_slug(instance, new_slug=None):
-    slug = new_slug or slugify(instance.course_name)
-    Klass = instance.__class__
-    num = 1
-    while Klass.objects.filter(slug=slug).exclude(pk=instance.pk).exists():
-        slug = f"{slugify(instance.course_name)}-{num}"
-        num += 1
-    return slug
-
-
-@receiver(pre_save, sender=CourseDetails)
-def update_slug_on_name_change(sender, instance, **kwargs):
-    if instance.course_name:
-        new_slug = slugify(instance.course_name)
-        if instance.slug != new_slug:
-            instance.slug = generate_unique_slug(instance, new_slug)
-
+    # New fields
+    category = models.CharField(
+        max_length=50,
+        choices=CATEGORY_CHOICES,
+        default=CONCEPT_ART,
+        blank=False,
+        null=False
+    )
+    type_of_category = models.CharField(
+        max_length=100,
+        choices=TYPE_OF_CATEGORY_CHOICES,
+        default='Character Design',
+        blank=False,
+        null=False
+    )
 
     def __str__(self):
         return f"{self.course_name} ({self.user.username})"
