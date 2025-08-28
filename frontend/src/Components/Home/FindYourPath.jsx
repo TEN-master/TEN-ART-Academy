@@ -1,9 +1,10 @@
 import React from "react";
-
+import { useNavigate } from "react-router-dom";
 const categories = [
   {
     title: "CONCEPT ART + ILLUS",
     image: "/images/concept-art.jpg",
+    path:'/concept-art-illus'
   },
   {
     title: "GAME ART",
@@ -21,6 +22,9 @@ const categories = [
 ];
 
 const FindYourPath = () => {
+
+  let navigate = useNavigate()
+
   return (
     <div className="bg-gray-900 text-white py-12 px-4 text-center">
       <h2 className="text-4xl font-bold mb-2">Find Your Path</h2>
@@ -32,6 +36,7 @@ const FindYourPath = () => {
         {categories.map((cat, index) => (
           <div
             key={index}
+            onClick={() => cat.path && navigate(cat.path)}
             className="relative group rounded-xl overflow-hidden transition-transform duration-300 hover:scale-105 cursor-pointer"
             style={{
               backgroundImage: cat.image ? `url(${cat.image})` : undefined,

@@ -8,13 +8,15 @@ import Layout from "./Components/Layout";
 import ContactUs from "./Pages/ContactUs";
 import AcademicCalendar from "./Pages/AcademicCalendar";
 import ProgramTracks from "./Pages/ProgramTracks";
+import ConceptArtAllsections from "./Pages/Academies/VFX/ConceptArt/ConceptArtAllsections";
+
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="/conceptart" element={<ConceptArt />} />
+        <Route path="/courses" element={<ConceptArt/>} />
         <Route path="/academic-calendar" element={<AcademicCalendar />} />
         <Route path="/programtracks" element={<ProgramTracks />} />
 
@@ -22,8 +24,9 @@ function App() {
         <Route path="/blog/:slug" element={<BlogDetails />} />
         <Route path="/contact-us" element={<ContactUs />} />
       </Route>
+      <Route path="/concept-art" element={<ConceptArtAllsections/>} />
     </Routes>
   );
-}
+}  
 
 export default App;
