@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
 function BlogDetails() {
-  const { slug } = useParams(); // assuming slug is the blog ID or slug
+  const { id } = useParams(); 
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -10,7 +10,7 @@ function BlogDetails() {
   useEffect(() => {
     const fetchPost = async () => {
       try {
-        const response = await fetch(`http://localhost:8000/blog/api/posts/id/${slug}`); // replace with your actual API URL
+        const response = await fetch(`http://localhost:8000/blog/api/posts/id/${id}`); 
         if (!response.ok) {
           throw new Error("Post not found");
         }
@@ -24,7 +24,7 @@ function BlogDetails() {
     };
 
     fetchPost();
-  }, [slug]);
+  }, [id]);
 
   if (loading) return <div className="p-10 text-center text-xl">Loading...</div>;
   if (error) return <div className="p-10 text-center text-xl">{error}</div>;

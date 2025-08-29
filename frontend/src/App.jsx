@@ -9,6 +9,10 @@ import ContactUs from "./Pages/ContactUs";
 import AcademicCalendar from "./Pages/AcademicCalendar";
 import ProgramTracks from "./Pages/ProgramTracks";
 
+
+
+import Vfx from "./Pages/Academies/VFX/Vfx";
+
 function App() {
   return (
     <Routes>
@@ -17,11 +21,13 @@ function App() {
         <Route path="/conceptart" element={<ConceptArt />} />
         <Route path="/academic-calendar" element={<AcademicCalendar />} />
         <Route path="/programtracks" element={<ProgramTracks />} />
-
         <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/:slug" element={<BlogDetails />} />
+        <Route path="/blog/:id" element={<BlogDetails />} />
         <Route path="/contact-us" element={<ContactUs />} />
       </Route>
+
+      <Route path="/vfx" element={<Vfx />} />
+
     </Routes>
   );
 }
