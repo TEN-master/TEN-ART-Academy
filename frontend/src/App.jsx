@@ -8,7 +8,7 @@ import Layout from "./Components/Layout";
 import ContactUs from "./Pages/ContactUs";
 import AcademicCalendar from "./Pages/AcademicCalendar";
 import ProgramTracks from "./Pages/ProgramTracks";
-import GameArtHead from "./Components/Academies/Game_Art/gameArtHead";
+import GameArtHead from "./Pages/Academies/Game_Art/GameArtHead";
 import Head from "./Components/Academies/VFX/Head";
 import ConceptArtAllsections from "./Pages/Academies/VFX/ConceptArt/ConceptArtAllsections";
 

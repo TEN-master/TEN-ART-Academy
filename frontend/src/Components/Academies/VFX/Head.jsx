@@ -1,4 +1,4 @@
-import GameArtHead from "../Game_Art/gameArtHead";
+import GameArtHead from "../../../Pages/Academies/Game_Art/GameArtHead";
 
 
 function Head() {
