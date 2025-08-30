@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react'
-import Header from './ConcetArtHeader'
-import '../../App.css'
+
+
 import { FaCheck } from "react-icons/fa6";
-import slider1 from '../../../public/images/slider_1.webp'
-import slider2 from '../../../public/images/slide_2.webp'
-import slider3 from '../../../public/images/slide_3.webp'
-import slider4 from '../../../public/images/slide_4.webp'
-import slider5 from '../../../public/images/slide_5.webp'
-import slider6 from '../../../public/images/slide_6.webp'
+import slider1 from '../../../../public/images/slider_1.webp'
+import slider2 from '../../../../public/images/slide_2.webp'
+import slider3 from '../../../../public/images/slide_3.webp'
+import slider4 from '../../../../public/images/slide_4.webp'
+import slider5 from '../../../../public/images/slide_5.webp'
+import slider6 from '../../../../public/images/slide_6.webp'
 
 export default function ConceptArtAbout() {
 

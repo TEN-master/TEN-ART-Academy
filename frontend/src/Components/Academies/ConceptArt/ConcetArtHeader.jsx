@@ -1,10 +1,10 @@
 import React from 'react'
-import banner from '../assets/../../../public/images/banner.webp'
-import headingmg from '../../../public/images/headingmg.svg'
-import logo from '../assets/../../../public/images/h-logo-color (1).svg'
+import banner from '../../assets/../../../public/images/banner.webp'
+import headingmg from '../../../../public/images/headingmg.svg'
+import logo from '../../assets/../../../public/images/h-logo-color (1).svg'
 import { PiDotsNineLight } from "react-icons/pi";
-import penLogo from '../assets/../../../public/images/imgi_8_c-logo.svg'
-import concept from '../assets/../../../public/images/headingmg.svg'
+import penLogo from '../../assets/../../../public/images/imgi_8_c-logo.svg'
+import concept from '../../assets/../../../public/images/headingmg.svg'
 import { CiSearch } from "react-icons/ci";
 import { PiShoppingCartSimple } from "react-icons/pi";
 
