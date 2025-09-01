@@ -1,8 +1,11 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import AppsIcon from "@mui/icons-material/Apps";
+import SearchIcon from "@mui/icons-material/Search";
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 
 const allCourses = [
-  // Drawing Foundation
-  {
+    {
     category: "Drawing Foundation",
     title: "Absolute Beginners",
     desc: "An 8-week course for beginning artists looking to develop a strong foundation.",
@@ -98,61 +101,114 @@ const categories = [
 
 const ConceptArt = () => {
   const [active, setActive] = useState("All");
-  const filtered = active === "All"
-    ? allCourses
-    : allCourses.filter((course) => course.category === active);
+
+  const filtered =
+    active === "All"
+      ? allCourses
+      : allCourses.filter((course) => course.category === active);
+
+  // handler for Apps button (placeholder)
+  const onAppsClick = () => {
+    console.log("Apps button clicked!");
+  };
 
   return (
-    <div className="p-6 bg-white min-h-screen">
-      <div className="text-center mb-6">
-        <h1 className="text-4xl font-bold text-purple-800">Concept Art Academy</h1>
-        <p className="text-gray-500 mt-2 text-sm">Explore curated professional courses by category</p>
-      </div>
+    <div className="bg-white min-h-screen">
+      {/* ✅ Navbar */}
+      <nav className="bg-purple-800 text-white px-6 py-4 flex items-center justify-around">
+        {/* Left Side */}
+        <div>
+          <div className="flex items-center space-x-6 font-semibold text-sm">
+            <img
+              src="https://static.sites.cgmasteracademy.com/sites/6374f8b39e43a6053287eeba/theme/images/h-logo-color.svg?1741172289"
+              alt="CGMA Logo"
+              className="h-6"
+            />
+            <button onClick={onAppsClick}>
+              <AppsIcon />
+            </button>
+            <img
+              src="https://static.sites.cgmasteracademy.com/sites/6374f8b39e43a6053287eeba/theme/images/c-logo-color.svg?1741172289"
+              className="h-6"
+            />
+            <Link to="/" className="hover:text-gray-300">
+              ART COURSES
+            </Link>
+            <Link to="/tracks" className="hover:text-gray-300">
+              ART TRACKS
+            </Link>
+          </div>
+        </div>
 
-      {/* Category Buttons */}
-      <div className="flex flex-wrap justify-center gap-4 mb-10">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setActive(cat)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition ${
-              active === cat
-                ? "bg-purple-700 text-white shadow-md"
-                : "bg-gray-100 text-gray-700 hover:bg-purple-100"
-            }`}
-          >
-            {cat.toUpperCase()}
+        {/* Right Side */}
+        <div className="flex items-center space-x-4">
+          <SearchIcon />
+          <ShoppingCartIcon />
+          <button className="bg-gray-600 hover:bg-gray-500 text-white px-4 py-1 rounded-full font-semibold text-sm">
+            LOG IN
           </button>
-        ))}
-      </div>
+        </div>
+      </nav>
 
-      {/* Cards */}
-      {filtered.length > 0 ? (
-        <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((course, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all duration-300 border"
+      {/* ✅ Page Content */}
+      <div className="p-6">
+        <div className="text-center mb-6">
+          <h1 className="text-4xl font-bold text-purple-800">
+            Concept Art Academy
+          </h1>
+          <p className="text-gray-500 mt-2 text-sm">
+            Explore curated professional courses by category
+          </p>
+        </div>
+
+        {/* Category Buttons */}
+        <div className="flex flex-wrap justify-center gap-4 mb-10">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActive(cat)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition ${
+                active === cat
+                  ? "bg-purple-700 text-white shadow-md"
+                  : "bg-gray-100 text-gray-700 hover:bg-purple-100"
+              }`}
             >
-              <img
-                src={course.img}
-                alt={course.title}
-                className="w-full h-48 object-cover"
-              />
-              <div className="p-4">
-                <h2 className="text-lg font-semibold text-purple-800">{course.title}</h2>
-                <p className="text-gray-600 text-sm mt-2">{course.desc}</p>
-              </div>
-            </div>
+              {cat.toUpperCase()}
+            </button>
           ))}
         </div>
-      ) : (
-        <p className="text-center text-gray-500 mt-10">
-          No courses available in <strong>{active}</strong>
-        </p>
-      )}
+
+        {/* Cards */}
+        {filtered.length > 0 ? (
+          <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((course, idx) => (
+              <div
+                key={idx}
+                className="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all duration-300 border"
+              >
+                <img
+                  src={course.img}
+                  alt={course.title}
+                  className="w-full h-48 object-cover"
+                />
+                <div className="p-4">
+                  <h2 className="text-lg font-semibold text-purple-800">
+                    {course.title}
+                  </h2>
+                  <p className="text-gray-600 text-sm mt-2">{course.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-gray-500 mt-10">
+            No courses available in <strong>{active}</strong>
+          </p>
+        )}
+      </div>
     </div>
   );
 };
 
 export default ConceptArt;
+
