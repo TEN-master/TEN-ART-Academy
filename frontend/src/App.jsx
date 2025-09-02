@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 import Home from "./Pages/Home";
-import ConceptArt from "./Components/ConceptArt";
+import ConceptArt from "./Components/Course";
 import Blog from "./Pages/Blog";
 import NewBlog from "./Components/Blog/NewBlog";
 // import BlogDetails from "./Pages/BlogDetails";
