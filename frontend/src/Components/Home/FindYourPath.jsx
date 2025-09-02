@@ -4,15 +4,17 @@ const categories = [
   {
     title: "CONCEPT ART + ILLUS",
     image: "/images/concept-art.jpg",
-    path:'/concept-art-illus'
+    path:'/concept-art'
   },
   {
     title: "GAME ART",
     image: "/images/game-art.jpg",
+    path: '/game-art'
   },
   {
     title: "VFX",
     image: "/images/vfx.jpg",
+    path: '/vfx'
   },
   {
     title: "UPCOMING",
@@ -34,6 +36,7 @@ const FindYourPath = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
         {categories.map((cat, index) => (
+          
           <div
             key={index}
             onClick={() => cat.path && navigate(cat.path)}
