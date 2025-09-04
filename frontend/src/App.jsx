@@ -11,6 +11,8 @@ import ProgramTracks from "./Pages/ProgramTracks";
 import GameArtHead from "./Pages/Academies/Game_Art/GameArtHead";
 import Head from "./Components/Academies/VFX/Head";
 import ConceptArtAllsections from "./Pages/Academies/VFX/ConceptArt/ConceptArtAllsections";
+import Login from "./Pages/auth/Login";
+import Registeration from "./Pages/auth/Registeration";
 
 
 function App() {
@@ -18,6 +20,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
+       
         <Route path="/courses" element={<Course/>} />
         <Route path="/academic-calendar" element={<AcademicCalendar />} />
         <Route path="/programtracks" element={<ProgramTracks />} />
@@ -28,6 +31,8 @@ function App() {
         <Route path="/game-art" element={<Head />} />
       </Route>
       <Route path="/concept-art" element={<ConceptArtAllsections/>} />
+       <Route path="/login" element={<Login />} />
+       <Route path="/register" element={<Registeration />} />
     </Routes>
   );
 }  
