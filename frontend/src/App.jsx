@@ -13,8 +13,10 @@ import Course from "./Components/Course";
 import ProgramTracks from "./Pages/ProgramTracks";
 import GameArtHead from "./Pages/Academies/Game_Art/GameArtHead";
 import ConceptArtAllsections from "./Pages/Academies/Concept_Art/ConceptArtAllsections";
+import GiftCertificates from "./Pages/GiftCertificates";
 import Login from "./Pages/auth/Login"
 import Registeration from "./Pages/auth/Registration"
+
 
 function App() {
   return (
@@ -32,7 +34,8 @@ function App() {
         <Route path="/programtracks" element={<ProgramTracks />} />
         <Route path="/game-art" element={<GameArtHead />} />
         <Route path="/concept-art" element={<ConceptArtAllsections />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/gift-certificates" element={<GiftCertificates />} />
+         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Registeration />} />
     </Route>
   </Routes>
