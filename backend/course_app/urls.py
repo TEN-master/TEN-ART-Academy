@@ -6,11 +6,13 @@ from .views import (
     UserCourseDetailView,
     PublicCourseDetailView,
     FilteredCourseListView,
-    FilteredCategoryAndTypeView
+    FilteredCategoryAndTypeView,
+    CourseDetailView
 )
 
 urlpatterns = [
     # General Public Views
+    path('course-detail/', CourseDetailView.as_view(), name='public-course'),
     path('course-detail/<str:category_slug>/', FilteredCourseListView.as_view(), name='public-course-by-category'),
     path('course-detail/<str:category_slug>/<str:type_slug>/', FilteredCategoryAndTypeView.as_view(), name='public-course-by-category-and-type'),
     path('course-detail/<str:category_slug>/<str:type_slug>/<int:pk>/', PublicCourseDetailView.as_view(), name='public-course-detail-filtered'),
