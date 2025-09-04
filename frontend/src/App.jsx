@@ -13,6 +13,7 @@ import Course from "./Components/Course";
 import ProgramTracks from "./Pages/ProgramTracks";
 import GameArtHead from "./Pages/Academies/Game_Art/GameArtHead";
 import ConceptArtAllsections from "./Pages/Academies/Concept_Art/ConceptArtAllsections";
+import GiftCertificates from "./Pages/GiftCertificates";
 
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
         <Route path="/programtracks" element={<ProgramTracks />} />
         <Route path="/game-art" element={<GameArtHead />} />
         <Route path="/concept-art" element={<ConceptArtAllsections />} />
+        <Route path="/gift-certificates" element={<GiftCertificates />} />
     </Route>
   </Routes>
 );
