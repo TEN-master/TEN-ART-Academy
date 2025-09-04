@@ -9,6 +9,10 @@ import Layout from "./Components/Layout";
 import ContactUs from "./Pages/ContactUs";
 import AcademicCalendar from "./Pages/AcademicCalendar";
 import BlogDetails from "./Pages/BlogDetails";
+import Course from "./Components/Course";
+import ProgramTracks from "./Pages/ProgramTracks";
+import GameArtHead from "./Pages/Academies/Game_Art/GameArtHead";
+import ConceptArtAllsections from "./Pages/Academies/Concept_Art/ConceptArtAllsections";
 
 
 function App() {
@@ -16,16 +20,20 @@ function App() {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="/conceptart" element={<ConceptArt />} />
+        
         <Route path="/academic-calendar" element={<AcademicCalendar />} />
 
-  <Route path="/blog" element={<Blog />} />
-  <Route path="/blog/new" element={<NewBlog />} />
-  <Route path="/blog/:id" element={<BlogDetails />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/new" element={<NewBlog />} />
+        <Route path="/blog/:id" element={<BlogDetails />} />
         <Route path="/contact-us" element={<ContactUs />} />
-      </Route>
-    </Routes>
-  );
+        <Route path="/courses" element={<Course/>} />
+        <Route path="/programtracks" element={<ProgramTracks />} />
+        <Route path="/game-art" element={<GameArtHead />} />
+        <Route path="/concept-art" element={<ConceptArtAllsections />} />
+    </Route>
+  </Routes>
+);
 }
 
 export default App;
