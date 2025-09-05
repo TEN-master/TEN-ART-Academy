@@ -15,7 +15,7 @@ import GameArtHead from "./Pages/Academies/Game_Art/GameArtHead";
 import ConceptArtAllsections from "./Pages/Academies/Concept_Art/ConceptArtAllsections";
 import GiftCertificates from "./Pages/GiftCertificates";
 import Login from "./Pages/auth/Login"
-import Registeration from "./Pages/auth/Registration"
+import Registeration from "./Pages/auth/Registeration"
 
 
 function App() {
