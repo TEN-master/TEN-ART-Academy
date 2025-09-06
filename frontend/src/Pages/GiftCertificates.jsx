@@ -1,11 +1,15 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import GiftCardSelector from './GiftCardSelector';
+import GiftCertificatesText from './GiftCertificatesText';
 
 // You can use an icon library like 'react-icons' for the chat icon
 // import { BsChatFill } from 'react-icons/bs';
 
 function GiftCertificates() {
   return (
-    // Main container for the hero section
+    <>
+   
     <div className="relative w-full h-screen overflow-hidden mb-2">
       {/* Background Image */}
       <img
@@ -15,7 +19,7 @@ function GiftCertificates() {
       />
 
       {/* Overlay for text and button */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center p-5 text-center text-white bg-black/40">
+      <div className="absolute inset-0 flex flex-col items-center justify-center p-3 text-center text-white bg-black/40">
         
           <h1 className="mb-5 text-6xl font-bold tracking-wider uppercase leading-20 ">
           Unlock the Gift of <br/> Learning
@@ -24,17 +28,20 @@ function GiftCertificates() {
         <p className="max-w-4xl mb-8 text-2xl   leading-relaxed">
          Empower someone's artistic journey in Art, Games, & VFX with our flexible gift certificates.
           </p>
-
+         <Link to="/courses">
           <button className=" button brand  px-8 py-2 text-lg font-semibold uppercase transition-colors duration-300 rounded-3xl border  bg-[#F02D00] hover:bg-red-500">
             VIEW ALL COURSES
         </button>
+        </Link>
 
 
       </div>
-
-     
-    
     </div>
+     <div>
+        <GiftCertificatesText/>
+        <GiftCardSelector/>
+      </div>
+      </>
   );
 }
 
