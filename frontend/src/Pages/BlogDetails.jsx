@@ -1,43 +1,86 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import axios from "axios";
+import { Link } from "react-router-dom";
 
 function BlogDetails() {
-  const { slug } = useParams(); // assuming slug is the blog ID or slug
-  const [post, setPost] = useState(null);
+  const { id } = useParams();
+  const [blog, setBlog] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(null);
+
+  const [recommend, setRecommend] = useState([]);
 
   useEffect(() => {
-    const fetchPost = async () => {
-      try {
-        const response = await fetch(`http://localhost:8000/blog/api/posts/id/${slug}`); // replace with your actual API URL
-        if (!response.ok) {
-          throw new Error("Post not found");
-        }
-        const data = await response.json();
-        setPost(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
+    setLoading(true);
+    setError(null);
+    axios
+      .get(`http://localhost:8000/blog/api/posts/id/${id}/`)
+      .then((res) => {
+        setBlog(res.data);
         setLoading(false);
-      }
-    };
+      })
+      .catch(() => {
+        setError("Post Not Found!");
+        setLoading(false);
+      });
+    // Fetch all blogs for recommendations
+    axios
+      .get("http://localhost:8000/blog/api/posts/")
+      .then((res) => {
+        // Exclude current blog, shuffle, pick 3
+        const others = res.data.filter((b) => String(b.id) !== String(id));
+        for (let i = others.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [others[i], others[j]] = [others[j], others[i]];
+        }
+        setRecommend(others.slice(0, 3));
+      });
+  }, [id]);
 
-    fetchPost();
-  }, [slug]);
-
-  if (loading) return <div className="p-10 text-center text-xl">Loading...</div>;
-  if (error) return <div className="p-10 text-center text-xl">{error}</div>;
+  if (loading)
+    return <div className="text-center text-xl mt-10">Loading...</div>;
+  if (error)
+    return (
+      <div className="text-center text-xl mt-10 text-red-500">{error}</div>
+    );
+  if (!blog) return null;
 
   return (
     <div className="max-w-3xl mx-auto py-10 px-4">
-      <img
-        src={post.image}
-        alt={post.title}
-        className="w-full h-72 object-cover rounded-lg mb-6"
-      />
-      <h1 className="text-3xl font-bold mb-4">{post.title}</h1>
-      <p className="text-gray-700 text-lg whitespace-pre-line">{post.description}</p>
+      <h1 className="text-4xl font-bold mb-4">{blog.title || blog.description}</h1>
+      {blog.image && (
+        <img
+          src={blog.image}
+          alt={blog.title || "Blog"}
+          className="mx-auto max-w-full max-h-[80vh] w-auto h-auto object-contain rounded-xl mb-10 border-2 border-gray-200 shadow-lg"
+        />
+      )}
+      <p className="text-gray-700 text-lg whitespace-pre-line">
+        {blog.content || blog.description}
+      </p>
+
+      {/* Recommended Blogs Section */}
+      {recommend.length > 0 && (
+        <div className="mt-12">
+          <h2 className="text-xl font-semibold mb-4">Recommended Blogs</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {recommend.map((b) => (
+              <Link key={b.id} to={`/blog/${b.id}`} className="block bg-white rounded-lg shadow hover:shadow-lg transition overflow-hidden">
+                {b.image ? (
+                  <img src={b.image} alt={b.title || b.description} className="w-full h-40 object-cover" />
+                ) : (
+                  <div className="w-full h-40 flex items-center justify-center bg-gray-200 text-gray-500 text-sm">No Image</div>
+                )}
+                <div className="p-4">
+                  <h3 className="text-lg font-bold mb-2 line-clamp-2">{b.title || b.description}</h3>
+                  <p className="text-gray-600 text-sm line-clamp-3">{b.description || b.content?.slice(0, 100)}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

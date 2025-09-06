@@ -1,16 +1,20 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 import Home from "./Pages/Home";
-import ConceptArt from "./Components/ConceptArt";
 import Blog from "./Pages/Blog";
-import BlogDetails from "./Pages/BlogDetails";
+import NewBlog from "./Components/Blog/NewBlog";
+// import BlogDetails from "./Pages/BlogDetails";
 import Layout from "./Components/Layout";
 import ContactUs from "./Pages/ContactUs";
 import AcademicCalendar from "./Pages/AcademicCalendar";
+import BlogDetails from "./Pages/BlogDetails";
+import Course from "./Pages/Courses";
 import ProgramTracks from "./Pages/ProgramTracks";
-import GameArtHead from "./Components/Academies/Game_Art/gameArtHead";
-import Head from "./Components/Academies/VFX/Head";
-import ConceptArtAllsections from "./Pages/Academies/VFX/ConceptArt/ConceptArtAllsections";
+import GameArtHead from "./Pages/Academies/Game_Art/GameArtHead";
+import ConceptArtAllsections from "./Pages/Academies/Concept_Art/ConceptArtAllsections";
+import GiftCertificates from "./Pages/GiftCertificates";
+import Login from "./Pages/auth/Login"
+import Registeration from "./Pages/auth/Registeration"
 
 
 function App() {
@@ -18,18 +22,23 @@ function App() {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="/courses" element={<ConceptArt/>} />
+        
         <Route path="/academic-calendar" element={<AcademicCalendar />} />
-        <Route path="/programtracks" element={<ProgramTracks />} />
 
         <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/:slug" element={<BlogDetails />} />
+        <Route path="/blog/new" element={<NewBlog />} />
+        <Route path="/blog/:id" element={<BlogDetails />} />
         <Route path="/contact-us" element={<ContactUs />} />
-        <Route path="/game-art" element={<Head/>}/>
-      </Route>
-      <Route path="/concept-art" element={<ConceptArtAllsections/>} />
-    </Routes>
-  );
-}  
+        <Route path="/courses" element={<Course/>} />
+        <Route path="/programtracks" element={<ProgramTracks />} />
+        <Route path="/game-art" element={<GameArtHead />} />
+        <Route path="/concept-art" element={<ConceptArtAllsections />} />
+        <Route path="/gift-certificates" element={<GiftCertificates />} />
+         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Registeration />} />
+    </Route>
+  </Routes>
+);
+}
 
 export default App;

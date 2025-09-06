@@ -8,6 +8,10 @@ from auth_app.models import Register
 def slug_to_string(slug):
     return slug.replace('-', ' ')
 
+class CourseDetailView(generics.ListAPIView):
+    queryset = CourseDetails.objects.all()
+    serializer_class = CourseDetailsSerializer
+    
 # Public Course Detail View
 class PublicCourseDetailView(generics.RetrieveAPIView):
     queryset = CourseDetails.objects.all()
