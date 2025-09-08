@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 import Home from "./Pages/Home";
-import ConceptArt from "./Components/Course";
 import Blog from "./Pages/Blog";
 import NewBlog from "./Components/Blog/NewBlog";
 // import BlogDetails from "./Pages/BlogDetails";
@@ -9,7 +8,7 @@ import Layout from "./Components/Layout";
 import ContactUs from "./Pages/ContactUs";
 import AcademicCalendar from "./Pages/AcademicCalendar";
 import BlogDetails from "./Pages/BlogDetails";
-import Course from "./Components/Course";
+import Course from "./Pages/Courses";
 import ProgramTracks from "./Pages/ProgramTracks";
 import GameArtHead from "./Pages/Academies/Game_Art/GameArtHead";
 import ConceptArtAllsections from "./Pages/Academies/Concept_Art/ConceptArtAllsections";
@@ -35,9 +34,9 @@ function App() {
         <Route path="/game-art" element={<GameArtHead />} />
         <Route path="/concept-art" element={<ConceptArtAllsections />} />
         <Route path="/gift-certificates" element={<GiftCertificates />} />
+    </Route>
          <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Registeration />} />
-    </Route>
   </Routes>
 );
 }
