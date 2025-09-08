@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { FaTwitter, FaInstagram, FaYoutube, FaFacebook } from "react-icons/fa";
 import thanos from "../../../public/images/thanos.webp";
+import { useNavigate } from "react-router-dom";
 
 const Registration = () => {
   const [form, setForm] = useState({
@@ -9,9 +10,12 @@ const Registration = () => {
     email: "",
     password: "",
     confirm_password: "",
+    is_author: false, 
   });
+
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const validatePassword = (password) => {
     const regex =
@@ -20,6 +24,7 @@ const Registration = () => {
   };
 
   const handleRegister = async () => {
+    console.log("📦 Form data before submit:", form);
     if (!form.name || !form.username || !form.email) {
       setMessage("⚠️ Please fill in all fields.");
       return;
@@ -40,7 +45,7 @@ const Registration = () => {
       const response = await fetch("http://localhost:8000/auth/api/register/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(form), 
       });
 
       if (!response.ok) {
@@ -50,6 +55,15 @@ const Registration = () => {
       const data = await response.json();
       console.log("✅ Registration success:", data);
       setMessage("✅ Registration successful! Please login.");
+       // ✅ Clear all input fields
+    setForm({
+      name: "",
+      username: "",
+      email: "",
+      password: "",
+      confirm_password: "",
+      is_author: false,
+    });
     } catch (err) {
       console.error("❌ Registration failed:", err);
       setMessage("❌ Registration failed. Try again.");
@@ -62,27 +76,38 @@ const Registration = () => {
     <div className="min-h-screen flex flex-col md:flex-row overflow-x-hidden">
       {/* Left Section */}
       <div className="w-full md:w-2/5 bg-gray-900 flex flex-col relative px-6 sm:px-12 lg:px-16 min-h-screen md:min-h-auto">
-        {/* ✅ SVG Logo */}
-        <div className="mt-6 mb-8 text-white hover:text-green-500 cursor-pointer w-fit">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="xMidYMid"
-            width="100"
-            height="40"
-            viewBox="0 0 2044 504"
-            fill="currentColor"
-          >
-            <path d="M1849.221,502.086 L1760.496,353.886 L1674.307,502.725 L1480.379,503.362 L1761.764,8.945 L2043.149,502.086 L1849.221,502.086 ZM1380.880,504.002 L1380.880,195.466 L1401.793,162.889 L1380.880,162.889 L1245.889,400.517 L1109.001,162.889 L1091.889,162.889 L1109.001,195.466 L1109.001,504.002 L1040.554,504.002 L947.394,339.196 L947.394,-0.001 L1162.235,-0.001 L1245.889,145.645 L1331.445,-0.001 L1542.485,-0.001 L1542.485,310.449 L1542.485,339.196 L1446.156,504.002 L1380.880,504.002 ZM586.155,339.196 L700.229,339.196 L719.243,366.024 L736.354,366.024 L637.489,195.466 L833.317,195.466 L1012.037,504.002 L523.415,504.002 L422.648,339.196 L422.648,-0.001 L916.974,-0.001 L916.974,162.889 L586.155,162.889 L586.155,339.196 ZM394.130,339.196 L491.092,504.002 L102.667,504.002 L0.567,331.246 L0.567,-0.001 L394.130,-0.001 L394.130,162.889 L165.979,162.889 L165.979,339.196 L394.130,339.196 Z" />
-          </svg>
+        {/* Logo */}
+        <div
+          className="mt-6 mb-8 text-white hover:text-green-500 cursor-pointer w-fit"
+          onClick={() => navigate("/")}
+        >
+           <svg
+  xmlns="http://www.w3.org/2000/svg"
+  preserveAspectRatio="xMidYMid"
+  width="85"
+  height="60"
+  viewBox="0 0 1500 500"
+  fill="currentColor"
+>
+
+  <path d="M100,0 L520,0 L490,60 L360,60 L330,500 L230,500 L260,60 L140,60 Z" />
+
+
+  <path d="M560,0 L900,0 L870,60 L720,60 L700,190 L860,190 L830,250 L700,250 L680,420 L870,420 L840,500 L540,500 Z" />
+
+  <path d="M960,0 L1060,0 L1220,220 L1240,0 L1340,0 L1290,500 L1180,500 L1020,280 L1000,500 L900,500 Z" />
+</svg>
+          
         </div>
 
         {/* Form Section */}
-        <div className="flex flex-col  mt-12 justify-start flex-grow mx-9 md:mt-0">
-          <h2 className="text-white text-2xl sm:text-3xl md:text-4xl font-bold mb-4 leading-snug text-left">
-            Create your <br /> CGMA account
+        <div className="flex flex-col mt-12 justify-start flex-grow mx-9 md:mt-0 md:mx-20">
+          <h2 className="text-white text-2xl sm:text-3xl md:text-3xl font-bold mb-4 leading-snug text-left">
+            Create your <br /> TEN account
           </h2>
 
           <div className="w-full sm:w-80 text-left">
+            {/* Name */}
             <input
               type="text"
               placeholder="Full Name"
@@ -91,6 +116,7 @@ const Registration = () => {
               className="w-full px-3 py-2 mb-3 rounded-md bg-gray-800 text-sm text-white border border-gray-700 focus:ring-2 focus:ring-green-500 outline-none"
             />
 
+            {/* Username */}
             <input
               type="text"
               placeholder="Username"
@@ -99,6 +125,7 @@ const Registration = () => {
               className="w-full px-3 py-2 mb-3 rounded-md bg-gray-800 text-sm text-white border border-gray-700 focus:ring-2 focus:ring-green-500 outline-none"
             />
 
+            {/* Email */}
             <input
               type="email"
               placeholder="Email"
@@ -107,6 +134,7 @@ const Registration = () => {
               className="w-full px-3 py-2 mb-3 rounded-md bg-gray-800 text-sm text-white border border-gray-700 focus:ring-2 focus:ring-green-500 outline-none"
             />
 
+            {/* Password */}
             <input
               type="password"
               placeholder="Password"
@@ -115,6 +143,7 @@ const Registration = () => {
               className="w-full px-3 py-2 mb-3 rounded-md bg-gray-800 text-sm text-white border border-gray-700 focus:ring-2 focus:ring-green-500 outline-none"
             />
 
+            {/* Confirm Password */}
             <input
               type="password"
               placeholder="Confirm Password"
@@ -125,6 +154,27 @@ const Registration = () => {
               className="w-full px-3 py-2 mb-3 rounded-md bg-gray-800 text-sm text-white border border-gray-700 focus:ring-2 focus:ring-green-500 outline-none"
             />
 
+{/* Author True/False Select Side by Side */}
+<div className="flex items-center justify-between mb-3">
+  <label htmlFor="is_author" className="text-sm text-gray-300 mr-3">
+    Register as Author
+  </label>
+  <select
+    id="is_author"
+    value={form.is_author ? "true" : "false"}
+    onChange={(e) =>
+      setForm({ ...form, is_author: e.target.value === "true" })
+    }
+    className="px-2 py-1 rounded-md bg-gray-800 text-sm text-white border border-gray-700 focus:ring-2 focus:ring-green-500 outline-none cursor-pointer"
+  >
+    <option value="false">NO</option>
+    <option value="true">YES</option>
+  </select>
+</div>
+
+
+
+            {/* Messages */}
             {message && (
               <p
                 className={`text-xs mb-3 ${
@@ -135,6 +185,7 @@ const Registration = () => {
               </p>
             )}
 
+            {/* Register Button */}
             <button
               onClick={handleRegister}
               disabled={loading}
@@ -165,55 +216,17 @@ const Registration = () => {
                 "Register"
               )}
             </button>
+            {/* ✅ Already have account? Login */}
+<p className="text-sm text-gray-400 mt-4 text-center">
+  Already have an account?{" "}
+  <span
+    onClick={() => navigate("/login")}
+    className="text-green-500 hover:underline cursor-pointer"
+  >
+    Login here
+  </span>
+</p>
           </div>
-        </div>
-
-        {/* Footer Section */}
-        <div className="mt-10 mb-6 flex flex-col justify-center items-center text-gray-400 text-xs">
-          <div className="flex flex-wrap justify-center gap-4 mb-4">
-            <a href="/dmca" className="hover:text-green-400">
-              DMCA
-            </a>
-            <a href="/privacy-policy" className="hover:text-green-400">
-              Privacy policy
-            </a>
-            <a href="/terms" className="hover:text-green-400">
-              Terms & conditions
-            </a>
-          </div>
-
-          <div className="flex gap-6 mb-4">
-            <a
-              href="https://twitter.com/CGMasterAcademy"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <FaTwitter size={20} className="hover:text-green-400" />
-            </a>
-            <a
-              href="https://www.instagram.com/cgmasteracademy"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <FaInstagram size={20} className="hover:text-green-400" />
-            </a>
-            <a
-              href="https://www.youtube.com/user/CGMWORKSHOPS?feature=mhsn"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <FaYoutube size={20} className="hover:text-green-400" />
-            </a>
-            <a
-              href="https://www.facebook.com/cgmasteracedemy"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <FaFacebook size={20} className="hover:text-green-400" />
-            </a>
-          </div>
-
-          <p>© 2025 CGMA | All rights reserved</p>
         </div>
       </div>
 
@@ -225,10 +238,8 @@ const Registration = () => {
           className="w-full h-full object-cover object-center"
         />
 
-        {/* 👇 Fix orange seam */}
         <div className="absolute left-0 top-0 h-full w-6 bg-gradient-to-r from-[#111827] to-transparent"></div>
 
-        {/* ✅ Curve */}
         <svg
           className="absolute top-0 left-0 h-full w-[350px] max-w-full pointer-events-none"
           viewBox="0 0 350 1080"

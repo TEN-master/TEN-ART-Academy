@@ -46,11 +46,14 @@ const Login = () => {
       }
 
       const data = await response.json();
+      console.log("✅ Login successful:", data);
       setMessage("✅ Login successful!");
 
-      if (data.token) {
-        localStorage.setItem("authToken", data.token);
-      }
+      // if (data.token) {
+      //   localStorage.setItem("authToken", data.token);
+      // }
+      setUserInput("");
+      setPassword("");  
     } catch (error) {
       setMessage("❌ Invalid username/email or password");
     } finally {
@@ -67,22 +70,29 @@ const Login = () => {
           className="absolute top-6 left-6 text-white hover:text-green-500 cursor-pointer"
           onClick={() => navigate("/")}
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="xMidYMid"
-            width="100"
-            height="40"
-            viewBox="0 0 2044 504"
-            fill="currentColor"
-          >
-            <path d="M1849.221,502.086 L1760.496,353.886 L1674.307,502.725 L1480.379,503.362 L1761.764,8.945 L2043.149,502.086 L1849.221,502.086 ZM1380.880,504.002 L1380.880,195.466 L1401.793,162.889 L1380.880,162.889 L1245.889,400.517 L1109.001,162.889 L1091.889,162.889 L1109.001,195.466 L1109.001,504.002 L1040.554,504.002 L947.394,339.196 L947.394,-0.001 L1162.235,-0.001 L1245.889,145.645 L1331.445,-0.001 L1542.485,-0.001 L1542.485,310.449 L1542.485,339.196 L1446.156,504.002 L1380.880,504.002 ZM586.155,339.196 L700.229,339.196 L719.243,366.024 L736.354,366.024 L637.489,195.466 L833.317,195.466 L1012.037,504.002 L523.415,504.002 L422.648,339.196 L422.648,-0.001 L916.974,-0.001 L916.974,162.889 L586.155,162.889 L586.155,339.196 ZM394.130,339.196 L491.092,504.002 L102.667,504.002 L0.567,331.246 L0.567,-0.001 L394.130,-0.001 L394.130,162.889 L165.979,162.889 L165.979,339.196 L394.130,339.196 Z" />
-          </svg>
+     <svg
+  xmlns="http://www.w3.org/2000/svg"
+  preserveAspectRatio="xMidYMid"
+  width="100"
+  height="60"
+  viewBox="0 0 1500 500"
+  fill="currentColor"
+>
+
+  <path d="M100,0 L520,0 L490,60 L360,60 L330,500 L230,500 L260,60 L140,60 Z" />
+
+
+  <path d="M560,0 L900,0 L870,60 L720,60 L700,190 L860,190 L830,250 L700,250 L680,420 L870,420 L840,500 L540,500 Z" />
+
+  <path d="M960,0 L1060,0 L1220,220 L1240,0 L1340,0 L1290,500 L1180,500 L1020,280 L1000,500 L900,500 Z" />
+</svg>
+
         </div>
 
         {/* Form Section */}
-        <div className="flex flex-col justify-center flex-grow pt-20 md:pt-0 mx-15">
+        <div className="flex flex-col justify-center flex-grow pt-20 md:pt-0 md:mx-15 md:my-8">
           <h2 className="text-white text-2xl sm:text-3xl md:text-4xl font-bold mb-6 leading-snug text-left">
-            Hello! Sign in <br /> to CGMA
+            Hello! Sign in <br /> to TEN
           </h2>
 
           <div className="w-full sm:w-80 text-left">
@@ -146,11 +156,21 @@ const Login = () => {
                 "Sign In"
               )}
             </button>
+            {/* ✅ No account? Register */}
+<p className="text-sm text-gray-400 mt-4 text-center">
+  No account?{" "}
+  <span
+    onClick={() => navigate("/register")}
+    className="text-green-500 hover:underline cursor-pointer"
+  >
+    Register here
+  </span>
+</p>
           </div>
         </div>
 
         {/* Footer Section */}
-        <div className="mt-10 mb-6 flex flex-col justify-center items-center text-gray-400 text-xs">
+        <div className="mt-6 mb-8 flex flex-col justify-center items-center text-gray-400 text-xs">
           <div className="flex flex-wrap justify-center gap-4 mb-4">
             <a href="/dmca" className="hover:text-green-400">
               DMCA
