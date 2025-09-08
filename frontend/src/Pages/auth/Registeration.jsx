@@ -10,7 +10,7 @@ const Registration = () => {
     email: "",
     password: "",
     confirm_password: "",
-    is_author: false, 
+    author: false,
   });
 
   const [message, setMessage] = useState("");
@@ -62,7 +62,7 @@ const Registration = () => {
       email: "",
       password: "",
       confirm_password: "",
-      is_author: false,
+      author: false,
     });
     } catch (err) {
       console.error("❌ Registration failed:", err);
@@ -156,14 +156,14 @@ const Registration = () => {
 
 {/* Author True/False Select Side by Side */}
 <div className="flex items-center justify-between mb-3">
-  <label htmlFor="is_author" className="text-sm text-gray-300 mr-3">
+  <label htmlFor="author" className="text-sm text-gray-300 mr-3">
     Register as Author
   </label>
   <select
-    id="is_author"
-    value={form.is_author ? "true" : "false"}
+    id="author"
+    value={form.author ? "true" : "false"}
     onChange={(e) =>
-      setForm({ ...form, is_author: e.target.value === "true" })
+      setForm({ ...form, author: e.target.value === "true" })
     }
     className="px-2 py-1 rounded-md bg-gray-800 text-sm text-white border border-gray-700 focus:ring-2 focus:ring-green-500 outline-none cursor-pointer"
   >

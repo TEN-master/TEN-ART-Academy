@@ -35,7 +35,7 @@ function App() {
         <Route path="/concept-art" element={<ConceptArtAllsections />} />
         <Route path="/gift-certificates" element={<GiftCertificates />} />
     </Route>
-         <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Registeration />} />
   </Routes>
 );
