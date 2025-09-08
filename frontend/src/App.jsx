@@ -34,9 +34,9 @@ function App() {
         <Route path="/game-art" element={<GameArtHead />} />
         <Route path="/concept-art" element={<ConceptArtAllsections />} />
         <Route path="/gift-certificates" element={<GiftCertificates />} />
+    </Route>
          <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Registeration />} />
-    </Route>
   </Routes>
 );
 }

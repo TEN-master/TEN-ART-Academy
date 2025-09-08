@@ -12,7 +12,7 @@ const Navbar = ({ onAppsClick }) => {
     <div>
       {/* Navigation Links */}
       <div className="flex items-center space-x-6 font-semibold text-sm ">
-          <img src="https://static.sites.cgmasteracademy.com/sites/6374f8659e43a6053287eeb0/theme/images/h-logo-color.svg?1741179132" alt="CGMA Logo" className="h-6" />
+          <img src="https://tse1.mm.bing.net/th/id/OIP.PP4EJ-fvMQV0mYuAbqXhFgHaCP?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="CGMA Logo" className="h-6" />
         <button onClick={onAppsClick}><AppsIcon/></button>      
         <Link to="/" className="hover:text-gray-300">ALL COURSES</Link>
         <Link to="/tracks" className="hover:text-gray-300">ALL TRACKS</Link>

@@ -16,10 +16,10 @@ export default function Layout() {
         <>
             <Navbar onAppsClick={handleAppsClick} />
             <GridMenu visible={showGrid}/>
-            <main>
+            <main style={{ display: showGrid ? 'none' : 'block' }}>
                 <Outlet />
             </main>
-            <footer>
+            <footer style={{ display: showGrid ? 'none' : 'block' }}>
                 <Footer />
             </footer>
         </>
