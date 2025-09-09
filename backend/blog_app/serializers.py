@@ -3,6 +3,7 @@ from .models import Post, PostSection, Comment
 from django.contrib.auth.models import User
 
 
+
 class AuthorSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
@@ -26,6 +27,7 @@ class CommentSerializer(serializers.ModelSerializer):
         fields = ['id', 'post', 'name', 'email', 'body', 'created_at', 'approved']
 
 
+
 class PostSerializer(serializers.ModelSerializer):
     author = AuthorSerializer()
     sections = PostSectionSerializer(many=True, read_only=True)
@@ -42,6 +44,10 @@ class PostSerializer(serializers.ModelSerializer):
             'created_at', 'updated_at',
             'sections', 'comments'
         ]
+        read_only_fields = ("id", "author", "created_at", "updated_at", "comments", "sections")
 
     def get_embed_video_url(self, obj):
         return obj.embed_video_url()
+
+
+
