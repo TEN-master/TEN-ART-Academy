@@ -148,7 +148,7 @@ function Temp() {
       {/* 🔹 Hero Section */}
       <div className="[clip-path:polygon(0_0,100%_0,100%_calc(100%-24px),calc(100%-100px)_calc(100%-24px),calc(100%-120px)_100%,0_100%)] lg:[clip-path:polygon(0_0,100%_0,100%_calc(100%-24px),calc(100%-200px)_calc(100%-24px),calc(100%-220px)_100%,0_100%)] bg-[#262626] flex flex-col justify-center relative max-h-[1200px] min-h-[760px] lg:min-h-[956px] pt-20">
         
-        <div className="flex items-center text-white flex-col z-10 pt-8 mx-auto w-full max-w-[548px] md:max-w-[760px] max-w-[1280px] px-4 sm:px-6 xl:px-10 pb-[112px]">
+        <div className="flex items-center text-white flex-col z-10 pt-8 mx-auto w-full max-w-[548px] md:max-w-[760px] px-4 sm:px-6 xl:px-10 pb-[112px]">
           <img src='/images/Game_Art-wordmark.svg' alt="wordmark"/>
           
           <div className="font-[Urbanist,Arial,sans-serif] font-normal leading-[1.44] text-[18px] tracking-[0.72px] md:text-[22px] md:tracking-[0.88px] xl:text-[24px] xl:tracking-[0.96px] mt-5 text-center">
