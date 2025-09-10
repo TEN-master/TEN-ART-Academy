@@ -38,7 +38,7 @@ function App() {
         <Route path="/gift-certificates" element={<GiftCertificates />} />
     </Route>
         <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Registeration />} />
+        <Route path="/signup" element={<Registeration />} />
   </Routes>
 );
 }
