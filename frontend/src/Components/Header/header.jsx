@@ -1,11 +1,12 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import SearchIcon from '@mui/icons-material/Search';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import AppsIcon from '@mui/icons-material/Apps';
 
 
 const Navbar = ({ onAppsClick }) => {
+  const navigate = useNavigate(); 
   return (
     <nav className="bg-[#1f1f1f] text-white px-6 py-4 flex items-center justify-around">
       {/* Left Side */}
@@ -25,7 +26,7 @@ const Navbar = ({ onAppsClick }) => {
       <div className="flex items-center space-x-4">
         <SearchIcon />
         <ShoppingCartIcon/>
-        <button className="bg-gray-600 hover:bg-gray-500 text-white px-4 py-1 rounded-full font-semibold text-sm">
+        <button onClick={() => navigate("/login")} className="bg-gray-600 hover:bg-gray-500 text-white px-4 py-1 rounded-full font-semibold text-sm cursor-pointer">
           LOG IN
         </button>
       </div>

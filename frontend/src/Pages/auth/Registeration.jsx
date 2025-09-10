@@ -64,6 +64,7 @@ const Registration = () => {
       confirm_password: "",
       author: false,
     });
+    navigate("/login");
     } catch (err) {
       console.error("❌ Registration failed:", err);
       setMessage("❌ Registration failed. Try again.");

@@ -54,6 +54,7 @@ const Login = () => {
       // }
       setUserInput("");
       setPassword("");  
+      navigate("/"); // Redirect to home page after successful login
     } catch (error) {
       setMessage("❌ Invalid username/email or password");
     } finally {
