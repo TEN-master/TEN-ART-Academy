@@ -1,12 +1,15 @@
 import React from 'react'
-import ConceptArtHeader from '../../../../Components/Academies/ConceptArt/ConcetArtHeader'
-import ConceptArtAbout from '../../../../Components/Academies/ConceptArt/ConceptArtAbout'
+import ConceptArtHeader from '../../../../Components/Academies/ConceptArt/Nav'
+import Nav from '../../../../Components/Academies/ConceptArt/Nav'
+// import HeroSection from '../../../../Components/Academies/ConceptArt/HeroSection'
 
 export default function ConceptArtAllsections() {
   return (
     <>
-      <ConceptArtHeader/>
-      <ConceptArtAbout/>
+      <div>
+        <Nav/>
+      {/* <HeroSection/> */}
+      </div>
     </>
   )
 }
