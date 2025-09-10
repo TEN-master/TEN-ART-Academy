@@ -9,8 +9,14 @@ def slug_to_string(slug):
     return slug.replace('-', ' ')
 
 class CourseDetailView(generics.ListAPIView):
-    queryset = CourseDetails.objects.all()
     serializer_class = CourseDetailsSerializer
+
+    def get_queryset(self):
+        queryset = CourseDetails.objects.all()
+        course_format = self.request.query_params.get('course_format')
+        if course_format:
+            queryset = queryset.filter(course_format__iexact=course_format)
+        return queryset
     
 # Public Course Detail View
 class PublicCourseDetailView(generics.RetrieveAPIView):
