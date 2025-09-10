@@ -41,3 +41,8 @@ class registerSerializer(serializers.ModelSerializer):
 class LoginSerializer(serializers.Serializer):
     user_input = serializers.CharField()
     password = serializers.CharField()
+
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Register
+        fields = ['name', 'username', 'email']

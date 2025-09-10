@@ -13,6 +13,7 @@
 
 | Method |     Endpoint            | Description               |
 |--------|-------------------------|---------------------------|
+| GET    | `http://localhost:8000/auth/api/users/`      | List of users             |
 | POST   | `http://localhost:8000/auth/api/register/`   | Register a new user       |
 | POST   | `http://localhost:8000/auth/api/login/`      | Login with email/username |
 
