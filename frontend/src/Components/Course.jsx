@@ -99,7 +99,7 @@ const categories = [
   "Storytelling",
 ];
 
-const ConceptArt = () => {
+const Course = () => {
   const [active, setActive] = useState("All");
 
   const filtered =
@@ -210,5 +210,7 @@ const ConceptArt = () => {
   );
 };
 
-export default ConceptArt;
+
+
+export default Course;
 

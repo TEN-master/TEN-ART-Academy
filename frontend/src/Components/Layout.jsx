@@ -9,19 +9,18 @@ export default function Layout() {
   const location = useLocation();
 
   const handleAppsClick = () => {
-    setShowGrid((prev) => !prev); // toggle grid menu
+    setShowGrid((prev) => !prev); 
   };
 
-  // 🚀 Jab bhi route change hoga, grid menu band ho jaye
   useEffect(() => {
     setShowGrid(false);
   }, [location]);
 
   useEffect(() => {
     if (showGrid) {
-      document.body.style.overflow = "hidden"; // disable scroll when grid open
+      document.body.style.overflow = "hidden"; 
     } else {
-      document.body.style.overflow = "auto"; // enable scroll
+      document.body.style.overflow = "auto"; 
     }
 
     return () => {
