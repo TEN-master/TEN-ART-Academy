@@ -14,7 +14,7 @@ function Footer() {
     <footer className="bg-black text-gray-400 py-10 px-4">
       <div className="mx-auto max-w-[1200px] space-y-10">
         {/* Top Section */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-center sm:items-start text-center sm:text-left">
           {/* Brand */}
           <div>
             <h2 className="text-2xl font-bold text-white mb-3 hover:text-green-400">
@@ -157,21 +157,21 @@ function Footer() {
         </div>
 
         {/* Middle Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start text-center md:text-left">
           {/* Newsletter */}
           <div>
             <h3 className="text-base font-bold text-white mb-2 hover:text-green-400">
               FOLLOW US
             </h3>
             <p className="text-sm mb-3">
-              Subscribe to get industry news, inspiration and TEN updates in your
-              inbox
+              Subscribe to get industry news, inspiration and TEN updates in
+              your inbox
             </p>
-            <form className="flex flex-col sm:flex-row items-center bg-gray-800 rounded-lg px-3 py-2 gap-2 sm:gap-0">
+            <form className="flex items-center bg-gray-800 rounded-lg px-3 py-2 gap-2">
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="text-sm bg-transparent outline-none text-gray-200 flex-grow placeholder-gray-400 w-full sm:w-auto"
+                className="text-sm bg-transparent outline-none text-gray-200 flex-grow placeholder-gray-400"
               />
               <button
                 type="submit"
