@@ -25,8 +25,8 @@ class PostViewSet(viewsets.ModelViewSet):
 class PostCreateAPIView(generics.CreateAPIView):
     queryset = Post.objects.all()
     serializer_class = PostSerializer
-    # permission_classes = [permissions.IsAuthenticated]  # only logged in users can create
-    permission_classes = [permissions.AllowAny]
+    permission_classes = [permissions.IsAuthenticated]  # only logged in users can create
+    # permission_classes = [permissions.AllowAny]
 
 
     def perform_create(self, serializer):
