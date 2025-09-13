@@ -1,7 +1,5 @@
-
-
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import SearchIcon from "@mui/icons-material/Search";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import AppsIcon from "@mui/icons-material/Apps";
@@ -10,6 +8,9 @@ import CloseIcon from "@mui/icons-material/Close";
 
 const Navbar = ({ onAppsClick }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
+  const istoken = Boolean(localStorage.getItem("token"));
+  console.log(istoken);
 
   return (
     <nav className="bg-[#1f1f1f] text-white fixed top-0 left-0 w-full z-50 shadow-md">
@@ -31,11 +32,22 @@ const Navbar = ({ onAppsClick }) => {
 
             {/* Desktop Links */}
             <div className="hidden md:flex space-x-6 font-semibold text-sm">
-              <Link to="/" className="hover:text-gray-300">ALL COURSES</Link>
-              <Link to="/tracks" className="hover:text-gray-300">ALL TRACKS</Link>
-              <Link to="/academies" className="hover:text-gray-300">ACADEMIES</Link>
-              <Link to="/blog" className="hover:text-gray-300">BLOG</Link>
-              <Link to="/gift-certificates" className="text-green-500 hover:text-green-400">
+              <Link to="/" className="hover:text-gray-300">
+                ALL COURSES
+              </Link>
+              <Link to="/tracks" className="hover:text-gray-300">
+                ALL TRACKS
+              </Link>
+              <Link to="/academies" className="hover:text-gray-300">
+                ACADEMIES
+              </Link>
+              <Link to="/blog" className="hover:text-gray-300">
+                BLOG
+              </Link>
+              <Link
+                to="/gift-certificates"
+                className="text-green-500 hover:text-green-400"
+              >
                 GIFT CERTIFICATES
               </Link>
             </div>
@@ -51,20 +63,35 @@ const Navbar = ({ onAppsClick }) => {
             </button>
 
             {/* Desktop Auth Buttons */}
-            <div className="hidden md:flex space-x-3">
-              <Link
-                to="/login"
-                className="bg-gray-600 hover:bg-gray-500 text-white px-4 py-1 rounded-full font-semibold text-sm"
-              >
-                LOG IN
-              </Link>
-              <Link
-                to="/signup"
-                className="bg-gray-600 hover:bg-gray-500 text-white px-4 py-1 rounded-full font-semibold text-sm"
-              >
-                SIGN UP
-              </Link>
-            </div>
+           {!istoken ? (
+  <div className="hidden md:flex space-x-3">
+    <Link
+      to="/login"
+      className="bg-gray-600 hover:bg-gray-500 text-white px-4 py-1 rounded-full font-semibold text-sm"
+    >
+      LOG IN
+    </Link>
+    <Link
+      to="/signup"
+      className="bg-gray-600 hover:bg-gray-500 text-white px-4 py-1 rounded-full font-semibold text-sm"
+    >
+      SIGN UP
+    </Link>
+  </div>
+) : (
+   <div className="hidden md:flex space-x-3">
+  <button
+    onClick={() => {
+      localStorage.removeItem("token"); // clear token
+      navigate("/login"); 
+    }}
+    className="md:bg-red-500 hover:bg-red-400 text-white px-4 py-1 rounded-full font-semibold text-sm cursor-pointer"
+  >
+    LOGOUT
+  </button>
+  </div>
+)}
+
 
             {/* Mobile Menu Button */}
             <div className="md:hidden">
@@ -116,33 +143,39 @@ const Navbar = ({ onAppsClick }) => {
             >
               GIFT CERTIFICATES
             </Link>
-            <Link
-              to="/login"
-              className="block px-2 py-2 bg-gray-600 hover:bg-gray-500 rounded-full text-center font-semibold"
-              onClick={() => setIsOpen(false)}
-            >
-              LOG IN
-            </Link>
-            <Link
-              to="/signup"
-              className="block px-2 py-2 bg-gray-600 hover:bg-gray-500 rounded-full text-center font-semibold"
-              onClick={() => setIsOpen(false)}
-            >
-              SIGN UP
-            </Link>
+            {!istoken ? (
+              <>
+                <Link
+                  to="/login"
+                  className="block px-2 py-2 bg-gray-600 hover:bg-gray-500 rounded-full text-center font-semibold"
+                  onClick={() => setIsOpen(false)}
+                >
+                  LOG IN
+                </Link>
+                <Link
+                  to="/signup"
+                  className="block px-2 py-2 bg-gray-600 hover:bg-gray-500 rounded-full text-center font-semibold"
+                  onClick={() => setIsOpen(false)}
+                >
+                  SIGN UP
+                </Link>
+              </>
+            ) : (
+              <button
+                onClick={() => {
+                  localStorage.removeItem("token"); // remove token
+                 navigate("/login")
+                }}
+                className="block px-2 py-2 bg-red-600 hover:bg-red-500 rounded-full text-center font-semibold text-white"
+              >
+                LOGOUT
+              </button>
+            )}
           </div>
         )}
-
-
       </div>
     </nav>
   );
 };
 
 export default Navbar;
-
-
-
-
-
-

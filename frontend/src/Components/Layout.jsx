@@ -40,14 +40,12 @@ export default function Layout() {
       />
 
       {/* Yaha pe routes ka content show hoga jaise ConceptArt */}
-      <main style={{ minHeight: "80vh", padding: "20px" }}>
+      <main style={{ minHeight: "80vh"}}>
         <Outlet />
       </main>
 
       {/* Footer */}
-      <footer>
         <Footer />
-      </footer>
     </>
   );
 

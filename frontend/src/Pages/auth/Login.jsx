@@ -48,10 +48,7 @@ const Login = () => {
       const data = await response.json();
       console.log("✅ Login successful:", data);
       setMessage("✅ Login successful!");
-
-      // if (data.token) {
-      //   localStorage.setItem("authToken", data.token);
-      // }
+      localStorage.setItem("token","DummyTokenForNow");
       setUserInput("");
       setPassword("");  
       navigate("/"); // Redirect to home page after successful login
@@ -161,7 +158,7 @@ const Login = () => {
 <p className="text-sm text-gray-400 mt-4 text-center">
   No account?{" "}
   <span
-    onClick={() => navigate("/register")}
+    onClick={() => navigate("/signup")}
     className="text-green-500 hover:underline cursor-pointer"
   >
     Register here
