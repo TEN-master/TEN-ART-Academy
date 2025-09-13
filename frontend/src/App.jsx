@@ -17,6 +17,7 @@ import GiftCertificates from "./Pages/GiftCertificates";
 import Login from "./Pages/auth/Login"
 import Registeration from "./Pages/auth/Registeration"
 import Head from "./Components/Academies/VFX/Head"
+import About from "./Pages/About";
 
 
 function App() {
@@ -36,9 +37,11 @@ function App() {
         <Route path="/game-art" element={<GameArtHead />} />
         <Route path="/concept-art" element={<ConceptArtAllsections />} />
         <Route path="/gift-certificates" element={<GiftCertificates />} />
+       
     </Route>
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Registeration />} />
+        <Route path="/about" element={<About/>} />
   </Routes>
 );
 }
