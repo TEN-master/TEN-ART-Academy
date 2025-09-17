@@ -15,6 +15,8 @@ import ConceptArtAllsections from "./Pages/Academies/Concept_Art/ConceptArtAllse
 import GiftCertificates from "./Pages/GiftCertificates";
 import Login from "./Pages/auth/Login"
 import Registeration from "./Pages/auth/Registeration"
+import Tacks from "./Pages/Tacks";
+import Task from "./Components/All-Tracks/Task";
 
 
 function App() {
@@ -37,6 +39,7 @@ function App() {
     </Route>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Registeration />} />
+        <Route path="/Tacks" element={<Tacks />} />
   </Routes>
 );
 }
