@@ -41,10 +41,10 @@ class CourseDetails(models.Model):
 
     user = models.ForeignKey(Register, on_delete=models.CASCADE, related_name="courses")
 
-    course_name = models.CharField(max_length=500, null=False, blank=False)
+    course_name = models.CharField(max_length=500, null=False, blank=False, default='')
     course_description = models.TextField()
 
-    overview_title = models.CharField(max_length=500, null=False, blank=False)
+    overview_title = models.CharField(max_length=500, null=False, blank=False, default='')
     overview_description = models.TextField()
     overview_image = models.ImageField(upload_to='course_app/overview_images/')
 

@@ -16,8 +16,11 @@ import ConceptArtAllsections from "./Pages/Academies/Concept_Art/ConceptArtAllse
 import GiftCertificates from "./Pages/GiftCertificates";
 import Login from "./Pages/auth/Login"
 import Registeration from "./Pages/auth/Registeration"
-import Head from "./Components/Academies/VFX/Head"
 import About from "./Pages/About";
+import Tacks from "./Pages/Tacks";
+
+import Task from "./Components/All-Tracks/Task";
+import Head from "./Components/Academies/VFX/Head"
 
 
 function App() {
@@ -40,8 +43,13 @@ function App() {
        
     </Route>
         <Route path="/login" element={<Login />} />
+<<<<<<< HEAD
         <Route path="/signup" element={<Registeration />} />
         <Route path="/about" element={<About/>} />
+=======
+        <Route path="/register" element={<Registeration />} />
+        <Route path="/Tacks" element={<Tacks />} />
+>>>>>>> 40e507332039f0db8a186d3a02cd68ea3f8172c9
   </Routes>
 );
 }
