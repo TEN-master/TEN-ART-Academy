@@ -5,18 +5,22 @@ from .views import (
     UserCourseListCreateView,
     UserCourseDetailView,
     PublicCourseDetailView,
-    courseDetailView
+    FilteredCourseListView,
+    FilteredCategoryAndTypeView,
+    CourseDetailView
 )
 
 urlpatterns = [
-    path('course-detail/', courseDetailView.as_view(), name='public-course-detail'),
-    path('course-detail/<slug:slug>/', PublicCourseDetailView.as_view(), name='public-course-detail'),
+    # General Public Views
+    path('course-detail/', CourseDetailView.as_view(), name='public-course'),
+    path('course-detail/<str:category_slug>/', FilteredCourseListView.as_view(), name='public-course-by-category'),
+    path('course-detail/<str:category_slug>/<str:type_slug>/', FilteredCategoryAndTypeView.as_view(), name='public-course-by-category-and-type'),
+    path('course-detail/<str:category_slug>/<str:type_slug>/<int:pk>/', PublicCourseDetailView.as_view(), name='public-course-detail-filtered'),
 
-    
-    path('<str:username>/', UserCourseListCreateView.as_view(), name='user-course-list-create'),
-    path('<str:username>/<slug:slug>/', UserCourseDetailView.as_view(), name='user-course-detail'),
-
-
+    # User-specific Views
+    path('user/<int:user_id>/', UserCourseListCreateView.as_view(), name='user-course-list-create'),
+    path('user/<int:user_id>/<int:pk>/', UserCourseDetailView.as_view(), name='user-course-detail'),
 ]
+
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -1,29 +1,21 @@
 ## **Public Endpoints**
 
-| Method | Endpoint                              | Description                     |
-|--------|---------------------------------------|---------------------------------|
-| GET    | `/course/api/course-detail/`                     | Get list of all public courses  |
-| GET    | `/course/api/course-detail/<slug:slug>/`          | Get details of a public course by its slug |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `http://localhost:8000/course/api/course-detail/` | Get a list of all public courses |
+| GET | `http://localhost:8000/course/api/course-detail/<str:category_slug>/` | Get a list of all public courses for a specific category. For categories with spaces (e.g., 'Concept Art'), the URL should use a hyphen (e.g., `Concept-Art`). |
+| GET | `http://localhost:8000/course/api/course-detail/<str:category_slug>/<str:type_slug>/` | Get a list of all articles for a specific type of category within a given category. Uses hyphens for spaces in both slugs. |
+| GET | `http://localhost:8000/course/api/course-detail/<str:category_slug>/<str:type_slug>/<int:pk>/` | Get details for a specific article by its ID, ensuring it matches the provided category and type of category. |
 
 ---
 
 ## **User-Specific Endpoints**
 
-| Method  | Endpoint                              | Description                                   |
-|---------|---------------------------------------|-----------------------------------------------|
-| GET     | `/course/api/<str:username>/`                    | Get list of courses for a specific user       |
-| POST    | `/course/api/<str:username>/`                    | Create a new course for the given user        |
-| GET     | `/course/api/<str:username>/<slug:slug>/`        | Get details of a course owned by the user     |
-| PUT     | `/course/api/<str:username>/<slug:slug>/`        | Update a course owned by the user             |
-| PATCH   | `/course/api/<str:username>/<slug:slug>/`        | Partially update a course owned by the user   |
-| DELETE  | `/course/api/<str:username>/<slug:slug>/`        | Delete a course owned by the user             |
-
----
-
-## **URL Parameters**
-
-- **`<slug:slug>`** → Unique identifier for the course (slug format, e.g., `python-basics`).
-- **`<str:username>`** → The username of the course owner.
-
----
-
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `http://localhost:8000/course/api/user/<int:user_id>/` | Get list of courses for a specific user |
+| POST | `http://localhost:8000/course/api/user/<int:user_id>/` | Create a new course for the given user |
+| GET | `http://localhost:8000/course/api/user/<int:user_id>/<int:pk>/` | Get details of a course owned by the user |
+| PUT | `http://localhost:8000/course/api/user/<int:user_id>/<int:pk>/` | Update a course owned by the user |
+| PATCH | `http://localhost:8000/course/api/user/<int:user_id>/<int:pk>/` | Partially update a course owned by the user |
+| DELETE | `http://localhost:8000/course/api/user/<int:user_id>/<int:pk>/` | Delete a course owned by the user |

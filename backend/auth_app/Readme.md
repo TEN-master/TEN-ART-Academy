@@ -4,7 +4,7 @@
 - 🔐 Password is securely hashed
 - 📧 Login with either **email** or **username**
 - ⚠️ Password validation (min 6 chars, 1 uppercase, 1 lowercase, 1 special char, 1 number)
-- 🧑‍🏫 `is_author` boolean flag for access control
+- 🧑‍🏫 `author` boolean flag for access control
 - 💥 Handles invalid inputs with proper messages
 
 ---
@@ -13,8 +13,9 @@
 
 | Method |     Endpoint            | Description               |
 |--------|-------------------------|---------------------------|
-| POST   | `/auth/api/register/`   | Register a new user       |
-| POST   | `/auth/api/login/`      | Login with email/username |
+| GET    | `http://localhost:8000/auth/api/users/`      | List of users             |
+| POST   | `http://localhost:8000/auth/api/register/`   | Register a new user       |
+| POST   | `http://localhost:8000/auth/api/login/`      | Login with email/username |
 
 ---
 

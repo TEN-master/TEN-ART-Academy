@@ -4,7 +4,8 @@ from rest_framework import status
 from .serializers import registerSerializer
 from django.contrib.auth.hashers import check_password
 from .models import Register
-from .serializers import LoginSerializer
+from .serializers import LoginSerializer, UserSerializer
+from rest_framework.generics import ListAPIView
 
 
 @api_view(['POST'])
@@ -42,3 +43,6 @@ def login_user(request):
 
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
+class UserView(ListAPIView):
+    queryset = Register.objects.all()
+    serializer_class = UserSerializer
