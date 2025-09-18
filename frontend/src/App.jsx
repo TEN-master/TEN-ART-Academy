@@ -43,13 +43,12 @@ function App() {
        
     </Route>
         <Route path="/login" element={<Login />} />
-<<<<<<< HEAD
-        <Route path="/signup" element={<Registeration />} />
-        <Route path="/about" element={<About/>} />
-=======
+
         <Route path="/register" element={<Registeration />} />
         <Route path="/Tacks" element={<Tacks />} />
->>>>>>> 40e507332039f0db8a186d3a02cd68ea3f8172c9
+        
+        <Route path="/signup" element={<Registeration />} />
+        <Route path="/about" element={<About/>} />
   </Routes>
 );
 }
