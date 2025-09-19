@@ -16,10 +16,17 @@ import ConceptArtAllsections from "./Pages/Academies/Concept_Art/ConceptArtAllse
 import GiftCertificates from "./Pages/GiftCertificates";
 import Login from "./Pages/auth/Login"
 import Registeration from "./Pages/auth/Registeration"
-import Head from "./Components/Academies/VFX/Head"
 import About from "./Pages/About";
 import Refund from "./Pages/Refund";
+import Tacks from "./Pages/Tacks";
 
+// import Task from "./Components/All-Tracks/Task";
+// import Head from "./Components/Academies/VFX/Head"
+
+
+
+
+import Vfx from "./Pages/Academies/VFX/Vfx";
 
 function App() {
   return (
@@ -32,7 +39,7 @@ function App() {
         <Route path="/blog/new" element={<NewBlog />} />
         <Route path="/blog/:id" element={<BlogDetails />} />
         <Route path="/contact-us" element={<ContactUs />} />
-        <Route path="/VFX" element={<Head />} />
+        <Route path="/VFX" element={<Vfx />} />
         <Route path="/courses" element={<Course />} />
         <Route path="/programtracks" element={<ProgramTracks />} />
         <Route path="/game-art" element={<GameArtHead />} />
@@ -41,6 +48,10 @@ function App() {
        <Route path="/refund" element={<Refund/>}/>
     </Route>
         <Route path="/login" element={<Login />} />
+
+        <Route path="/register" element={<Registeration />} />
+        <Route path="/Tacks" element={<Tacks />} />
+        
         <Route path="/signup" element={<Registeration />} />
         <Route path="/about" element={<About/>} />
   </Routes>

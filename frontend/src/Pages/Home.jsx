@@ -5,6 +5,8 @@ import LearnSection from "../Components/Home/LearnSection";
 import FindYourPath from "../Components/Home/FindYourPath";
 import IndustryNews from "../Components/Home/IndustryNews";
 import CuratedTracks from "../Components/Home/CuratedTracks";
+import { Link } from "react-router-dom";
+
 
 function Home_page() {
   return (

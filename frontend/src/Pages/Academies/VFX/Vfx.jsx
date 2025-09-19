@@ -1,10 +1,15 @@
 import React, { useEffect, useState } from "react";
+// import Navbar from "../../../Components/Academies/VFX/Navbar";
+import Hero from "../../../Components/Academies/VFX/Hero_Vfx";
+import AboutSection from "../../../Components/Academies/VFX/AboutSection";
 
 function Vfx() {
   return (
-    <div className="text-black">
-        VFX Page
-    </div>
+    <>
+        {/* <Navbar/> */}
+        <Hero/>
+        <AboutSection/>
+    </>
   );
 }
 
