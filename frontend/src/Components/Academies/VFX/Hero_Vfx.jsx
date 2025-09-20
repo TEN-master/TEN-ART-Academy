@@ -2,7 +2,7 @@ import React from 'react'
 
 export default function Hero() {
   return (
-    <section className="relative w-full h-[90vh]   text-white overflow-hidden">
+    <section className="relative w-full h-full   text-white overflow-hidden pt-24 pb-10">
       {/* Background Video */}
       <video
         className="absolute inset-0 w-full h-full object-cover opacity-50"
