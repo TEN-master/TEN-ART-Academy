@@ -10,6 +10,8 @@ urlpatterns = [
     path('blog/api/', include(('blog_app.urls', 'blog'), namespace='blog')),
     path('calendar/api/', include('calendar_app.urls')),
     path('auth/api/', include('auth_app.urls')),
+    path('blogs/api/', include('blogs_app.urls'), name='blog-list-create'),
+    # path('blogs/api/', BlogListCreateView.as_view(), name='blog-list-create'),
 ]
 
 if settings.DEBUG:

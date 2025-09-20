@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     'calendar_app',
     "course_app",
     'auth_app',
+    "blogs_app",
 
 ]
 
