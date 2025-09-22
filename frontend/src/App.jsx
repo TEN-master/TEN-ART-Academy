@@ -27,6 +27,7 @@ import Tacks from "./Pages/Tacks";
 
 
 import Vfx from "./Pages/Academies/VFX/Vfx";
+import { FAQ } from "./Pages/FAQ";
 
 function App() {
   return (
@@ -46,6 +47,8 @@ function App() {
         <Route path="/concept-art" element={<ConceptArtAllsections />} />
         <Route path="/gift-certificates" element={<GiftCertificates />} />
        <Route path="/refund" element={<Refund/>}/>
+       <Route path="/faq" element={<FAQ/>}/>
+
     </Route>
         <Route path="/login" element={<Login />} />
 
