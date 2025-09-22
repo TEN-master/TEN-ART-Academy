@@ -7,7 +7,6 @@ const ContactUs = () => {
     <ContactWithModal />
      <DepartmentContact />
     <HolidaysObserved />
-   
     </div>
   )
 }

@@ -13,7 +13,7 @@ const ContactWithModal = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-800 flex items-center justify-center px-4 py-12 relative">
       {/* Contact Section */}
-      <div className="max-w-5xl w-full grid md:grid-cols-2 gap-10 backdrop-blur-lg bg-white/10 border border-white/10 rounded-2xl shadow-2xl p-10">
+      <div className="max-w-4xl w-full grid md:grid-cols-2 gap-10 backdrop-blur-lg bg-white/10 border border-white/10 rounded-2xl shadow-2xl p-10">
         
         {/* Contact Form */}
         <form
@@ -71,12 +71,12 @@ const ContactWithModal = () => {
           <div>
             <span className="font-semibold text-white">📍 Address</span>
             <p className="text-gray-400 text-sm mt-1">
-              14144 Ventura Blvd., Suite #307 Sherman Oaks, CA 91423
+              14144 Ventura Blvd. Delhi
             </p>
           </div>
           <div>
             <span className="font-semibold text-white">📞 Phone</span>
-            <p className="text-gray-400 text-sm mt-1">+1-800-959-0316</p>
+            <p className="text-gray-400 text-sm mt-1">+91 12345 67890</p>
           </div>
           <div>
             <span className="font-semibold text-white">⏰ Hours</span>

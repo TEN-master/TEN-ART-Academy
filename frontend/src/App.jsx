@@ -28,6 +28,8 @@ import Tacks from "./Pages/Tacks";
 
 import Vfx from "./Pages/Academies/VFX/Vfx";
 import { FAQ } from "./Pages/FAQ";
+import Tution from "./Pages/Tution";
+import Tuition_Comparsion from "./Pages/Tuition_Comparsion";
 
 function App() {
   return (
@@ -46,6 +48,8 @@ function App() {
         <Route path="/game-art" element={<GameArtHead />} />
         <Route path="/concept-art" element={<ConceptArtAllsections />} />
         <Route path="/gift-certificates" element={<GiftCertificates />} />
+        <Route path="/financial" element={<Tution />} />
+        <Route path="/financial_comparison" element={<Tuition_Comparsion />} />
        <Route path="/refund" element={<Refund/>}/>
        <Route path="/faq" element={<FAQ/>}/>
 
@@ -53,8 +57,7 @@ function App() {
         <Route path="/login" element={<Login />} />
 
         <Route path="/register" element={<Registeration />} />
-        <Route path="/Tacks" element={<Tacks />} />
-        
+        <Route path="/Tacks" element={<Tacks />} /> 
         <Route path="/signup" element={<Registeration />} />
         <Route path="/about" element={<About/>} />
   </Routes>
