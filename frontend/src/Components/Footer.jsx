@@ -31,7 +31,7 @@ function Footer() {
               <h3 className="text-sm font-bold text-white mb-3">ACADEMIES</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <Link to="/conceptart" className="hover:text-white">
+                  <Link to="/concept-art" className="hover:text-white">
                     Concept Art
                   </Link>
                 </li>
@@ -73,7 +73,7 @@ function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/gifts" className="hover:text-white">
+                  <Link to="/gift-certificates" className="hover:text-white">
                     Gift Certificates
                   </Link>
                 </li>
@@ -122,7 +122,7 @@ function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/tuition-aid" className="hover:text-white">
+                  <Link to="/financial" className="hover:text-white">
                     Tuition Aid
                   </Link>
                 </li>

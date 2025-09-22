@@ -1,22 +1,22 @@
 import React from "react";
-
+import { Link } from "react-router-dom";
 const departmentData = [
   {
     title: "Admissions Department",
     description: "Generally reserved for new students requiring course-specific information.",
-    contact: "admissions@cgmasteracademy.com",
+    contact: "admissions@tenartacademy.com",
     isEmail: true
   },
   {
     title: "Finance Department", 
     description: "For all financial inquiries related to receipts/invoices or issues processing payments.",
-    contact: "finance@cgmasteracademy.com",
+    contact: "finance@tenartacademy.com",
     isEmail: true
   },
   {
     title: "Technical Support",
     description: "For any account creation/login issues.",
-    contact: "tech.agent@cgmasteracademy.com", 
+    contact: "tech.agent@tenartacademy.com", 
     isEmail: true
   },
   {
@@ -66,9 +66,9 @@ export default function DepartmentContact() {
         <p className="text-gray-700 mb-4 md:mb-0">
           For quick answers to common questions, visit our FAQ page
         </p>
-        <button className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-md font-medium transition-colors duration-200">
+        <Link to="/faq" className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-md font-medium transition-colors duration-200">
           VIEW FAQ
-        </button>
+        </Link>
       </div>
     </div>
   );
